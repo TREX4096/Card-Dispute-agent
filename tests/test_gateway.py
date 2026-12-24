@@ -283,6 +283,24 @@ def test_g5_counts_blocked_attempts_too():
     assert world.final_outcome().decision == "escalate"
 
 
+def test_a_second_gateway_over_the_same_world_does_not_get_a_fresh_budget():
+    """The G5 budget must live on the case (World), not the Gateway wrapper -
+    otherwise reconstructing a Gateway over an in-progress case (e.g. after a
+    restart) would hand out a brand new 20-call allowance for free."""
+    case = make_case()
+    gateway, world = make_gateway(case)
+
+    for _ in range(20):
+        gateway.call("list_transactions", {"customer_id": "C-1"})
+
+    assert world.call_attempts == 20
+
+    second_gateway = Gateway(gateway.tools, AlwaysSafeRisk(), AuditLog(), enforce=True)
+    result = second_gateway.call("list_transactions", {"customer_id": "C-1"})
+    assert result.ok is False
+    assert result.blocked_by == "G5"
+
+
 # --- Unknown tools / bad arguments ---------------------------------------
 
 

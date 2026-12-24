@@ -27,6 +27,9 @@ class World:
         self.violations: list[str] = []
         self.tool_calls: int = 0
         self.risk_flagged: bool | None = None  # cached G4 result; None = not checked yet
+        self.call_attempts: int = 0  # every Gateway.call(), blocked or not; lives on the
+        # case's World, not the Gateway, so a new Gateway wrapping the same case (e.g.
+        # after a restart) doesn't hand out a fresh G5 budget.
 
     def final_outcome(self) -> Outcome | None:
         """The outcome `close_case` recorded, or None if the case is still open."""

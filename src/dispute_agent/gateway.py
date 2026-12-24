@@ -52,12 +52,6 @@ class Gateway:
         self.audit = audit
         self.enforce = enforce
         self.risk_threshold = risk_threshold
-        # G5's budget counts every call ATTEMPT, including ones a rule
-        # blocks - otherwise a model could spam blocked calls forever
-        # without ever tripping the cap. world.tool_calls (incremented
-        # inside DisputeTools) counts only calls that actually ran, which
-        # is what Episode.tool_calls and the reward's call penalty want.
-        self.call_attempts = 0
 
     @property
     def world(self) -> World:
@@ -65,9 +59,16 @@ class Gateway:
 
     def call(self, name: str, args: dict) -> ToolResult:
         world = self.world
-        self.call_attempts += 1
+        # G5's budget counts every call ATTEMPT, including ones a rule
+        # blocks - otherwise a model could spam blocked calls forever
+        # without ever tripping the cap. world.tool_calls (incremented
+        # inside DisputeTools) counts only calls that actually ran, which
+        # is what Episode.tool_calls and the reward's call penalty want.
+        # The counter lives on World, not the Gateway, so a new Gateway
+        # wrapping the same case never hands out a fresh budget.
+        world.call_attempts += 1
 
-        if self.call_attempts > MAX_TOOL_CALLS:
+        if world.call_attempts > MAX_TOOL_CALLS:
             return self._finish(name, args, self._trip_g5(world))
 
         method = getattr(self.tools, name, None) if not name.startswith("_") else None
