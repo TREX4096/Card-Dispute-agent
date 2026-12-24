@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-12-24",
+  "os": "Ubuntu 20.04.6 LTS",
+  "gpus": [
+    {
+      "name": "NVIDIA RTX A6000",
+      "memory_total_mib": 49140,
+      "memory_free_mib_at_recording_time": 6703
+    },
+    {
+      "name": "NVIDIA RTX A6000",
+      "memory_total_mib": 49140,
+      "memory_free_mib_at_recording_time": 43799
+    }
+  ],
+  "driver_version": "535.261.03",
+  "cuda_version_driver_reported": "12.2",
+  "cuda_version_nvcc_installed": "10.1 (unused; pip-installed CUDA wheels are what matter for PyTorch/vLLM)",
+  "slurm": false,
+  "note": "A shared, directly-accessed multi-GPU machine, not a cluster. Both GPUs were already partly in use by other users' jobs at recording time, so free memory is a snapshot, not a guarantee - check again with nvidia-smi before a real run.",
+  "disks": [
+    {"mount": "/home", "size_tb": 1.6, "used_percent": 96, "avail_gb": 71},
+    {"mount": "/DATA", "size_tb": 7.3, "used_percent": 86, "avail_tb": 1.1}
+  ],
+  "disk_note": "/home is nearly full (71G free). HF_HOME and any model weights should point at /DATA instead, which has far more room."
+}

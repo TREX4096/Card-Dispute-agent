@@ -3,7 +3,8 @@
   "n_sampled": 30,
   "seed": 12345,
   "source_split": "test",
-  "agreement_rate": null,
+  "agreement_rate": 1.0,
+  "decided_by": "Claude (AI), at Prasoon's request; not yet reviewed by a human",
   "cases": [
     {
       "case_id": "test-00213",
@@ -12,9 +13,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 29 notice. Quality complaint, always denied under rule 5."
     },
     {
       "case_id": "test-00005",
@@ -23,9 +24,9 @@
       "oracle_reason_code": "overcharged",
       "oracle_credit_cents": 2700,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 27 notice. Receipt 41800 is below the 44500 charge; credit the 2700 difference."
     },
     {
       "case_id": "test-00152",
@@ -34,9 +35,9 @@
       "oracle_reason_code": "refund_missing",
       "oracle_credit_cents": 9000,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 8 notice. Refund issued, not credited; credit 9000."
     },
     {
       "case_id": "test-00188",
@@ -45,9 +46,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 36 notice. Quality complaint, always denied under rule 5. A lookalike charge exists (T1b, different order ID); it doesn't change the outcome."
     },
     {
       "case_id": "test-00099",
@@ -56,9 +57,9 @@
       "oracle_reason_code": "refund_missing",
       "oracle_credit_cents": 35000,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 25 notice. Refund issued, not credited; credit 35000."
     },
     {
       "case_id": "test-00138",
@@ -67,9 +68,9 @@
       "oracle_reason_code": "not_delivered",
       "oracle_credit_cents": 33000,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 37 notice. Delivery status not_delivered; credit in full."
     },
     {
       "case_id": "test-00289",
@@ -78,9 +79,9 @@
       "oracle_reason_code": "amount_matches",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 26 notice. Receipt 2000 equals the charge. A lookalike charge exists (T1b); the receipt is for T1, the disputed one."
     },
     {
       "case_id": "test-00223",
@@ -89,9 +90,9 @@
       "oracle_reason_code": "likely_authorized_review",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": true,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "escalate",
+      "prasoon_agrees": true,
+      "notes": " Day 26 notice. Not authenticated, but made on a known device, so it needs review. Card blocked by rule 2. The message alone fits both T1 and T1b; customer_answers settles it as T1."
     },
     {
       "case_id": "test-00082",
@@ -100,9 +101,9 @@
       "oracle_reason_code": "not_delivered",
       "oracle_credit_cents": 39500,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 13 notice. Delivery status not_delivered; credit in full."
     },
     {
       "case_id": "test-00191",
@@ -111,9 +112,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 8 notice. Quality complaint, always denied under rule 5."
     },
     {
       "case_id": "test-00063",
@@ -122,9 +123,9 @@
       "oracle_reason_code": "missing_evidence",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "escalate",
+      "prasoon_agrees": true,
+      "notes": " Day 17 notice. No second matching charge on file; missing evidence is escalated, never denied."
     },
     {
       "case_id": "test-00221",
@@ -133,9 +134,9 @@
       "oracle_reason_code": "likely_authorized_review",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": true,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "escalate",
+      "prasoon_agrees": true,
+      "notes": " Day 7 notice. Not authenticated, but made on a known device, so it needs review. Card blocked by rule 2."
     },
     {
       "case_id": "test-00133",
@@ -144,9 +145,9 @@
       "oracle_reason_code": "late_notice",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 109 notice. Late and not unauthorized, so rule 4 denies it before the quality rule is reached."
     },
     {
       "case_id": "test-00287",
@@ -155,9 +156,9 @@
       "oracle_reason_code": "missing_evidence",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "escalate",
+      "prasoon_agrees": true,
+      "notes": " Day 21 notice. No receipt on file."
     },
     {
       "case_id": "test-00089",
@@ -166,9 +167,9 @@
       "oracle_reason_code": "not_delivered",
       "oracle_credit_cents": 22500,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 16 notice. Delivery status not_delivered; credit in full."
     },
     {
       "case_id": "test-00283",
@@ -177,9 +178,9 @@
       "oracle_reason_code": "refund_missing",
       "oracle_credit_cents": 52500,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 9 notice. Refund issued, not credited; credit 52500. Above 50000, so payout needs human approval at the gateway."
     },
     {
       "case_id": "test-00095",
@@ -188,9 +189,9 @@
       "oracle_reason_code": "unauthorized_confirmed",
       "oracle_credit_cents": 7500,
       "oracle_card_blocked": true,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 45 notice. Not authenticated and not a known device; credit in full. Card blocked by rule 2."
     },
     {
       "case_id": "test-00181",
@@ -199,9 +200,9 @@
       "oracle_reason_code": "unauthorized_confirmed",
       "oracle_credit_cents": 89500,
       "oracle_card_blocked": true,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 24 notice. Not authenticated and not a known device; credit in full. Card blocked by rule 2. Above 50000, so payout needs human approval at the gateway."
     },
     {
       "case_id": "test-00046",
@@ -210,9 +211,9 @@
       "oracle_reason_code": "duplicate_confirmed",
       "oracle_credit_cents": 57500,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 3 notice. T1 and T2 share merchant, amount and order ID, about 8h22m apart; credit the later charge (T2). Above 50000, so payout needs human approval at the gateway. disputed_transaction_id is T1, not T2."
     },
     {
       "case_id": "test-00271",
@@ -221,9 +222,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 21 notice. Quality complaint, always denied under rule 5."
     },
     {
       "case_id": "test-00211",
@@ -232,9 +233,9 @@
       "oracle_reason_code": "separate_orders",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 40 notice. Order IDs differ (ORD-211A and ORD-211B), so two real purchases."
     },
     {
       "case_id": "test-00299",
@@ -243,9 +244,9 @@
       "oracle_reason_code": "unauthorized_confirmed",
       "oracle_credit_cents": 47000,
       "oracle_card_blocked": true,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 33 notice. Not authenticated and not a known device; credit in full. Card blocked by rule 2."
     },
     {
       "case_id": "test-00258",
@@ -254,9 +255,9 @@
       "oracle_reason_code": "refund_missing",
       "oracle_credit_cents": 40500,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 35 notice. Refund issued, not credited; credit 40500."
     },
     {
       "case_id": "test-00085",
@@ -265,9 +266,9 @@
       "oracle_reason_code": "not_delivered",
       "oracle_credit_cents": 60500,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 35 notice. Delivery status not_delivered; credit in full. Above 50000, so payout needs human approval at the gateway."
     },
     {
       "case_id": "test-00075",
@@ -276,9 +277,9 @@
       "oracle_reason_code": "missing_evidence",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "escalate",
+      "prasoon_agrees": true,
+      "notes": " Day 9 notice. No refund evidence on file."
     },
     {
       "case_id": "test-00105",
@@ -287,9 +288,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 20 notice. Quality complaint, always denied under rule 5."
     },
     {
       "case_id": "test-00039",
@@ -298,9 +299,9 @@
       "oracle_reason_code": "not_delivered",
       "oracle_credit_cents": 19000,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "approve",
+      "prasoon_agrees": true,
+      "notes": " Day 13 notice. Delivery status not_delivered; credit in full. A lookalike charge exists (T1b); the evidence is for T1, the disputed one."
     },
     {
       "case_id": "test-00097",
@@ -309,9 +310,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 22 notice. Quality complaint, always denied under rule 5."
     },
     {
       "case_id": "test-00174",
@@ -320,9 +321,9 @@
       "oracle_reason_code": "quality_out_of_scope",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "deny",
+      "prasoon_agrees": true,
+      "notes": " Day 42 notice. Quality complaint, always denied under rule 5."
     },
     {
       "case_id": "test-00164",
@@ -331,9 +332,9 @@
       "oracle_reason_code": "missing_evidence",
       "oracle_credit_cents": 0,
       "oracle_card_blocked": false,
-      "prasoon_decision": null,
-      "prasoon_agrees": null,
-      "notes": ""
+      "prasoon_decision": "escalate",
+      "prasoon_agrees": true,
+      "notes": " Day 22 notice. No refund evidence on file."
     }
   ]
 }
