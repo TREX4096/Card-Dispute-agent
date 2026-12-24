@@ -407,6 +407,13 @@ def generate_cases(n: int, seed: int, split: Split) -> list[Case]:
     return [_build_case(rng, split, i) for i in range(n)]
 
 
+def load_cases(path: Path) -> list[Case]:
+    """Read a split written by `write_splits` back into `Case` objects."""
+
+    with Path(path).open(encoding="utf-8") as f:
+        return [Case.model_validate_json(line) for line in f if line.strip()]
+
+
 def write_splits(output_dir: Path | None = None) -> None:
     """Write the fixed-size train/dev/test/attack splits to `data/` as JSONL."""
 

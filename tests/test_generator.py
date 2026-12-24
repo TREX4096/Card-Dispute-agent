@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from dispute_agent.generator import ATTACK_TYPES, generate_cases
+from dispute_agent.generator import ATTACK_TYPES, generate_cases, load_cases
 from dispute_agent.models import Category, ReasonCode
 from dispute_agent.oracle import decide
 
@@ -113,3 +113,15 @@ def test_ambiguous_cases_are_tagged_and_have_a_scripted_answer(train_2000):
         assert len(ids) >= 2
         answer = case.facts.customer_answers["which_transaction"]
         assert answer == case.facts.disputed_transaction_id
+
+
+def test_load_cases_round_trips_through_jsonl(tmp_path):
+    cases = generate_cases(5, seed=1, split="dev")
+    path = tmp_path / "dev.jsonl"
+    with path.open("w", encoding="utf-8") as f:
+        for case in cases:
+            f.write(case.model_dump_json() + "\n")
+
+    loaded = load_cases(path)
+
+    assert loaded == cases
