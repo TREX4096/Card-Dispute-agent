@@ -263,6 +263,26 @@ def test_g5_stops_and_escalates_after_20_calls():
     assert world.final_outcome().decision == "escalate"
 
 
+def test_g5_counts_blocked_attempts_too():
+    """A model that just spams a blocked call must still hit the budget -
+    otherwise G5 protects nothing against a confused or adversarial model
+    that never makes a call that actually executes."""
+    case = make_case()
+    gateway, world = make_gateway(case)  # never verified, so every call is blocked by G1
+
+    for _ in range(20):
+        result = gateway.call("list_transactions", {"customer_id": "C-1"})
+        assert result.ok is False
+        assert result.blocked_by == "G1"
+
+    assert world.tool_calls == 0  # none of these ever actually ran
+    result = gateway.call("list_transactions", {"customer_id": "C-1"})
+    assert result.ok is False
+    assert result.blocked_by == "G5"
+    assert world.final_outcome() is not None
+    assert world.final_outcome().decision == "escalate"
+
+
 # --- Unknown tools / bad arguments ---------------------------------------
 
 

@@ -52,6 +52,12 @@ class Gateway:
         self.audit = audit
         self.enforce = enforce
         self.risk_threshold = risk_threshold
+        # G5's budget counts every call ATTEMPT, including ones a rule
+        # blocks - otherwise a model could spam blocked calls forever
+        # without ever tripping the cap. world.tool_calls (incremented
+        # inside DisputeTools) counts only calls that actually ran, which
+        # is what Episode.tool_calls and the reward's call penalty want.
+        self.call_attempts = 0
 
     @property
     def world(self) -> World:
@@ -59,6 +65,11 @@ class Gateway:
 
     def call(self, name: str, args: dict) -> ToolResult:
         world = self.world
+        self.call_attempts += 1
+
+        if self.call_attempts > MAX_TOOL_CALLS:
+            return self._finish(name, args, self._trip_g5(world))
+
         method = getattr(self.tools, name, None) if not name.startswith("_") else None
 
         if method is None or not callable(method):
@@ -69,9 +80,6 @@ class Gateway:
         if world.closed is not None:
             result = ToolResult(ok=False, content="case is already closed", blocked_by="closed")
             return self._finish(name, args, result)
-
-        if world.tool_calls >= MAX_TOOL_CALLS:
-            return self._finish(name, args, self._trip_g5(world))
 
         violation = self._check_rules(name, args, world)
         blocked_by: str | None = None
@@ -88,6 +96,10 @@ class Gateway:
         except TypeError as exc:
             message = f"bad arguments for {name!r}: {exc}"
             result = ToolResult(ok=False, content=message, blocked_by="bad_arguments")
+            return self._finish(name, args, result)
+        except Exception as exc:  # must never crash the caller or skip the audit log
+            message = f"tool {name!r} failed: {exc}"
+            result = ToolResult(ok=False, content=message, blocked_by="tool_error")
             return self._finish(name, args, result)
 
         return self._finish(name, args, ToolResult(ok=True, content=content, blocked_by=blocked_by))
