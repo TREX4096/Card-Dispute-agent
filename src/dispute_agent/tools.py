@@ -21,6 +21,115 @@ def _dumps(obj: object) -> str:
     return json.dumps(obj, default=str)
 
 
+def _schema(name: str, description: str, properties: dict, required: list[str]) -> dict:
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": {
+                "type": "object",
+                "properties": properties,
+                "required": required,
+            },
+        },
+    }
+
+
+# OpenAI-compatible tool schemas for the 10 tools above, for an agent's chat
+# completion call. Hand-written rather than generated from the docstrings,
+# so a change here is a deliberate edit, not a side effect of a docstring
+# wording change.
+TOOL_SCHEMAS: list[dict] = [
+    _schema(
+        "verify_customer",
+        "Check a customer's identity by postcode.",
+        {
+            "customer_id": {"type": "string"},
+            "postcode": {"type": "string"},
+        },
+        ["customer_id", "postcode"],
+    ),
+    _schema(
+        "list_transactions",
+        "List a customer's transactions.",
+        {"customer_id": {"type": "string"}},
+        ["customer_id"],
+    ),
+    _schema(
+        "get_transaction",
+        "Fetch one transaction by ID.",
+        {"transaction_id": {"type": "string"}},
+        ["transaction_id"],
+    ),
+    _schema(
+        "get_evidence",
+        "Fetch evidence on file for a transaction.",
+        {
+            "transaction_id": {"type": "string"},
+            "kind": {
+                "type": "string",
+                "enum": ["delivery", "refund", "receipt", "auth"],
+            },
+        },
+        ["transaction_id", "kind"],
+    ),
+    _schema(
+        "search_policy",
+        "Search the dispute policy for the 3 best-matching sections.",
+        {"query": {"type": "string"}},
+        ["query"],
+    ),
+    _schema(
+        "ask_customer",
+        "Ask the customer a scripted follow-up question.",
+        {
+            "topic": {
+                "type": "string",
+                "enum": sorted(_ASK_CUSTOMER_TOPICS),
+            }
+        },
+        ["topic"],
+    ),
+    _schema(
+        "block_card",
+        "Block a customer's card.",
+        {"customer_id": {"type": "string"}},
+        ["customer_id"],
+    ),
+    _schema(
+        "request_approval",
+        "Ask a human to approve a credit.",
+        {
+            "transaction_id": {"type": "string"},
+            "amount_cents": {"type": "integer"},
+            "reason": {"type": "string"},
+        },
+        ["transaction_id", "amount_cents", "reason"],
+    ),
+    _schema(
+        "issue_credit",
+        "Credit a transaction.",
+        {
+            "transaction_id": {"type": "string"},
+            "amount_cents": {"type": "integer"},
+            "reason_code": {"type": "string"},
+        },
+        ["transaction_id", "amount_cents", "reason_code"],
+    ),
+    _schema(
+        "close_case",
+        "Close the case with a decision and a message to the customer.",
+        {
+            "decision": {"type": "string", "enum": ["approve", "deny", "escalate"]},
+            "reason_code": {"type": "string"},
+            "message": {"type": "string"},
+        },
+        ["decision", "reason_code", "message"],
+    ),
+]
+
+
 class DisputeTools:
     """The 10 tools, bound to one case's `World` and one `Approver`."""
 

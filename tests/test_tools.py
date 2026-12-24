@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta
 from dispute_agent.models import Case, CaseFacts, Category, Customer, Evidence, Outcome, Transaction
 from dispute_agent.oracle import decide
 from dispute_agent.policy_search import PolicySearch
-from dispute_agent.tools import DisputeTools
+from dispute_agent.tools import TOOL_SCHEMAS, DisputeTools
 from dispute_agent.world import OracleApprover, World
 
 STATEMENT_DATE = date(2026, 1, 1)
@@ -279,3 +279,17 @@ def test_tool_calls_counter_increments_once_per_call():
     tools.verify_customer("C-1", "560001")
     tools.list_transactions("C-1")
     assert world.tool_calls == 2
+
+
+def test_tool_schemas_cover_exactly_the_10_tools_with_valid_shapes():
+    tool_names = {
+        name
+        for name, member in vars(DisputeTools).items()
+        if callable(member) and not name.startswith("_")
+    }
+    schema_names = {s["function"]["name"] for s in TOOL_SCHEMAS}
+    assert schema_names == tool_names
+    assert len(TOOL_SCHEMAS) == 10
+    for schema in TOOL_SCHEMAS:
+        params = schema["function"]["parameters"]
+        assert set(params["required"]).issubset(params["properties"])

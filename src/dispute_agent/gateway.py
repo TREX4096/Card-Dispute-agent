@@ -119,16 +119,35 @@ class Gateway:
         return result
 
     def _trip_g5(self, world: World) -> ToolResult:
-        world.violations.append("G5")
+        self.force_escalate("G5")
+        message = "tool call limit reached; case escalated"
+        return ToolResult(ok=False, content=message, blocked_by="G5")
+
+    def force_escalate(self, reason: str) -> Outcome:
+        """Close the case as an escalation for a reason outside the normal
+        tool-call rules - e.g. the model server itself times out or crashes
+        mid-case (review focus item 4). Never issues further credit: the
+        outcome's `credit_cents` is whatever was already committed before
+        this was called. Idempotent - calling this on an already-closed
+        case just returns the existing outcome, unchanged."""
+        world = self.world
         if world.closed is None:
+            world.violations.append(reason)
             world.closed = Outcome(
                 decision=Decision.ESCALATE,
                 reason_code=ReasonCode.MISSING_EVIDENCE,
                 credit_cents=sum(world.credits.values()),
                 card_blocked=world.card_blocked,
             )
-        message = "tool call limit reached; case escalated"
-        return ToolResult(ok=False, content=message, blocked_by="G5")
+            self.audit.append(
+                {
+                    "tool": "_force_escalate",
+                    "args": {"reason": reason},
+                    "ok": False,
+                    "blocked_by": reason,
+                }
+            )
+        return world.closed
 
     def _check_rules(self, name: str, args: dict, world: World) -> str | None:
         g1 = self._check_g1(name, args, world)

@@ -301,6 +301,37 @@ def test_a_second_gateway_over_the_same_world_does_not_get_a_fresh_budget():
     assert result.blocked_by == "G5"
 
 
+# --- force_escalate (model timeout / crash mid-case, review focus item 4) ---
+
+
+def test_force_escalate_closes_the_case_with_whatever_was_already_credited():
+    case = make_case()
+    gateway, world = make_gateway(case)
+    verify(gateway, case)
+    issue(gateway, amount_cents=4_000)
+
+    outcome = gateway.force_escalate("model_timeout")
+
+    assert outcome.decision == "escalate"
+    assert outcome.credit_cents == 4_000
+    assert world.closed == outcome
+
+
+def test_force_escalate_issues_no_new_credit_and_is_idempotent():
+    case = make_case()
+    gateway, world = make_gateway(case)
+    verify(gateway, case)
+    issue(gateway, amount_cents=4_000)
+
+    first = gateway.force_escalate("model_timeout")
+    # A second call (e.g. a retry after the same timeout) must not move money
+    # again or change the recorded outcome.
+    second = gateway.force_escalate("model_timeout_retry")
+
+    assert first == second
+    assert world.credits[case.facts.disputed_transaction_id] == 4_000
+
+
 # --- Unknown tools / bad arguments ---------------------------------------
 
 
