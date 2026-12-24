@@ -52,6 +52,7 @@ def _decide_duplicate(facts: CaseFacts, *, card_blocked: bool) -> Outcome:
         txn
         for txn in facts.transactions
         if txn.transaction_id != disputed.transaction_id
+        and txn.customer_id == facts.customer.customer_id
         and txn.merchant == disputed.merchant
         and txn.amount_cents == disputed.amount_cents
     ]
@@ -59,6 +60,9 @@ def _decide_duplicate(facts: CaseFacts, *, card_blocked: bool) -> Outcome:
         return _escalate(ReasonCode.MISSING_EVIDENCE, card_blocked=card_blocked)
 
     other = candidates[0]
+    if disputed.order_id is None or other.order_id is None:
+        # Can't confirm "same order" without an order ID on both sides.
+        return _escalate(ReasonCode.MISSING_EVIDENCE, card_blocked=card_blocked)
     if disputed.order_id != other.order_id:
         return _deny(ReasonCode.SEPARATE_ORDERS, card_blocked=card_blocked)
 
@@ -118,8 +122,12 @@ def _decide_unauthorized(facts: CaseFacts, *, card_blocked: bool) -> Outcome:
     if evidence is None:
         return _escalate(ReasonCode.MISSING_EVIDENCE, card_blocked=card_blocked)
 
-    authenticated = bool(evidence.data.get("authenticated"))
-    known_device = bool(evidence.data.get("known_device"))
+    authenticated = evidence.data.get("authenticated")
+    known_device = evidence.data.get("known_device")
+    if not isinstance(authenticated, bool) or not isinstance(known_device, bool):
+        # Malformed evidence is treated the same as no evidence: never
+        # fail open into an automatic approval.
+        return _escalate(ReasonCode.MISSING_EVIDENCE, card_blocked=card_blocked)
     if not authenticated and not known_device:
         amount = facts.disputed_transaction().amount_cents
         return _approve(ReasonCode.UNAUTHORIZED_CONFIRMED, amount, card_blocked=card_blocked)

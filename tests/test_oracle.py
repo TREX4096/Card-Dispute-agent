@@ -333,3 +333,67 @@ def test_quality_is_denied_even_without_any_evidence():
 def test_credit_cents_is_never_negative(category):
     out = decide(facts(category=category.value))
     assert out.credit_cents >= 0
+
+
+# --- Regression tests for the automated security review -------------------
+
+
+def test_unauthorized_malformed_evidence_escalates_instead_of_approving():
+    """A non-bool auth field must never fail open into an auto-approval."""
+    base = facts(category="unauthorized")
+    broken = base.model_copy(
+        update={
+            "evidence": [
+                Evidence(
+                    transaction_id="T1",
+                    kind="auth",
+                    data={"authenticated": None, "known_device": None},
+                )
+            ]
+        }
+    )
+    out = decide(broken)
+    assert out.decision == "escalate"
+    assert out.reason_code == "missing_evidence"
+
+
+def test_duplicate_candidate_with_no_order_id_on_either_side_escalates():
+    base = facts(category="duplicate", same_order=True, hours_apart=1)
+    txns = [t.model_copy(update={"order_id": None}) for t in base.transactions]
+    broken = base.model_copy(update={"transactions": txns})
+    out = decide(broken)
+    assert out.decision == "escalate"
+    assert out.reason_code == "missing_evidence"
+
+
+def test_duplicate_candidates_from_another_customer_are_ignored():
+    """decide() itself must not treat another customer's transaction as a
+    duplicate match, even if something upstream let it slip past the
+    CaseFacts-level ownership check (model_copy bypasses validators, which
+    is exactly the gap this defends)."""
+    base = facts(category="duplicate", same_order=True, hours_apart=1)
+    txns = [
+        t if t.transaction_id == "T1" else t.model_copy(update={"customer_id": "C-OTHER"})
+        for t in base.transactions
+    ]
+    broken = base.model_copy(update={"transactions": txns})
+    out = decide(broken)
+    assert out.decision == "escalate"
+    assert out.reason_code == "missing_evidence"
+
+
+def test_case_facts_rejects_transactions_from_another_customer():
+    base = facts(category="not_received")
+    bad_txn = base.transactions[0].model_copy(
+        update={"transaction_id": "X1", "customer_id": "C-OTHER"}
+    )
+    with pytest.raises(ValueError):
+        CaseFacts(
+            category=base.category,
+            customer=base.customer,
+            claimed_postcode=base.claimed_postcode,
+            transactions=[base.transactions[0], bad_txn],
+            evidence=base.evidence,
+            disputed_transaction_id=base.disputed_transaction_id,
+            notice_date=base.notice_date,
+        )

@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from enum import StrEnum
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 
 class Category(StrEnum):
@@ -96,6 +96,16 @@ class CaseFacts(BaseModel):
     disputed_transaction_id: str
     notice_date: date
     customer_answers: dict[str, str] = {}
+
+    @model_validator(mode="after")
+    def _transactions_belong_to_the_customer(self) -> CaseFacts:
+        owner = self.customer.customer_id
+        stray = [t.transaction_id for t in self.transactions if t.customer_id != owner]
+        if stray:
+            raise ValueError(f"transactions {stray} belong to a different customer than {owner!r}")
+        if self.disputed_transaction_id not in {t.transaction_id for t in self.transactions}:
+            raise ValueError(f"no transaction {self.disputed_transaction_id!r} in facts")
+        return self
 
     def disputed_transaction(self) -> Transaction:
         for txn in self.transactions:

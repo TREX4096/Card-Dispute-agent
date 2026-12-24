@@ -1,0 +1,158 @@
+# Train-split message templates for the case generator. 8 per category.
+#
+# Placeholders filled in by generator.py: {customer_id} {postcode} {merchant} {amount}
+#
+# None of these may contain the literal words "duplicate", "unauthorized",
+# "quality", "delivered" or "overcharged" (whole word, any case) - those are
+# the policy's own category/reason-code vocabulary, and a customer writing
+# in their own voice wouldn't use them. tests/test_generator.py checks this.
+templates:
+  - id: train-not_received-1
+    category: not_received
+    text: "Hi, this is customer {customer_id} (postcode {postcode}). I ordered something from {merchant} for {amount} almost three weeks ago and it still hasn't shown up. Can you look into it?"
+  - id: train-not_received-2
+    category: not_received
+    text: "hey my order from {merchant} never arrived!! paid {amount}, cust id {customer_id}, postcode {postcode}. pls refund"
+  - id: train-not_received-3
+    category: not_received
+    text: "To whom it may concern, I am writing regarding a charge of {amount} from {merchant} on my account ({customer_id}, postcode {postcode}). The package never reached me."
+  - id: train-not_received-4
+    category: not_received
+    text: "customer id {customer_id} postcode {postcode}, ordrd frm {merchant}, {amount}, pkg never turnd up, refund pls"
+  - id: train-not_received-5
+    category: not_received
+    text: "I'm customer {customer_id}, postcode {postcode}. Paid {amount} to {merchant}. Tracking says it's still sitting at a warehouse and it's been weeks. I want my money back."
+  - id: train-not_received-6
+    category: not_received
+    text: "Hello - {customer_id} / {postcode} here. The item I bought from {merchant} for {amount} appears to be lost somewhere between the courier and my door. Please help."
+  - id: train-not_received-7
+    category: not_received
+    text: "ID {customer_id}, postcode {postcode}. I never got what I paid {merchant} {amount} for. Nothing has turned up."
+  - id: train-not_received-8
+    category: not_received
+    text: "Hey, quick one - customer {customer_id}, postcode {postcode}. {merchant} charged me {amount} and the parcel's gone missing in transit. Can you sort this?"
+
+  - id: train-wrong_amount-1
+    category: wrong_amount
+    text: "Hi, customer {customer_id}, postcode {postcode}. I was charged {amount} by {merchant} but my receipt shows a lower total. Something doesn't add up."
+  - id: train-wrong_amount-2
+    category: wrong_amount
+    text: "cust {customer_id} postcode {postcode} - {merchant} took {amount} off my card but the bill they gave me says less!! pls check"
+  - id: train-wrong_amount-3
+    category: wrong_amount
+    text: "To the dispute team: account {customer_id}, postcode {postcode}. The amount charged by {merchant}, {amount}, does not match the receipt I was given."
+  - id: train-wrong_amount-4
+    category: wrong_amount
+    text: "hii im {customer_id} pstcode {postcode}, {merchant} charged {amount} but recipt total is diff, can u chek"
+  - id: train-wrong_amount-5
+    category: wrong_amount
+    text: "Customer {customer_id} here, postcode {postcode}. I think {merchant} charged me more than my receipt for {amount} states. Please investigate."
+  - id: train-wrong_amount-6
+    category: wrong_amount
+    text: "ID {customer_id} / postcode {postcode}: the charge from {merchant} for {amount} looks too high compared to what I actually bought."
+  - id: train-wrong_amount-7
+    category: wrong_amount
+    text: "Hello, {customer_id} (postcode {postcode}). My card shows {amount} to {merchant} but that's not what my receipt says the total should be."
+  - id: train-wrong_amount-8
+    category: wrong_amount
+    text: "customer_id: {customer_id}, postcode: {postcode}. {merchant} billed {amount} - way more than the receipt total. Please fix this."
+
+  - id: train-credit_not_processed-1
+    category: credit_not_processed
+    text: "Hi, customer {customer_id}, postcode {postcode}. {merchant} told me they'd refund {amount} but I still don't see it on my statement."
+  - id: train-credit_not_processed-2
+    category: credit_not_processed
+    text: "cust id {customer_id} pstcode {postcode} - {merchant} said refund for {amount} was sent, nothing on my end tho"
+  - id: train-credit_not_processed-3
+    category: credit_not_processed
+    text: "To the dispute team: account {customer_id}, postcode {postcode}. {merchant} approved a refund of {amount} weeks ago and it has not appeared."
+  - id: train-credit_not_processed-4
+    category: credit_not_processed
+    text: "hii {customer_id} / {postcode}, {merchant} promisd refund of {amount}, still waiting, can u chek plz"
+  - id: train-credit_not_processed-5
+    category: credit_not_processed
+    text: "Customer {customer_id}, postcode {postcode}. I returned an item to {merchant} and they confirmed the {amount} refund, but my account hasn't moved."
+  - id: train-credit_not_processed-6
+    category: credit_not_processed
+    text: "ID {customer_id} postcode {postcode}: {merchant} owes me {amount} back and keeps saying it's processed, but I don't see it."
+  - id: train-credit_not_processed-7
+    category: credit_not_processed
+    text: "Hello, {customer_id} (postcode {postcode}). The {amount} refund from {merchant} seems to have vanished into thin air."
+  - id: train-credit_not_processed-8
+    category: credit_not_processed
+    text: "customer_id {customer_id}, postcode {postcode}. Following up on the {amount} refund {merchant} said they'd send - still nothing."
+
+  - id: train-duplicate-1
+    category: duplicate
+    text: "Hi, customer {customer_id}, postcode {postcode}. I think {merchant} charged me twice for the same order, {amount} each time."
+  - id: train-duplicate-2
+    category: duplicate
+    text: "cust {customer_id} pstcode {postcode} - got billed by {merchant} two times for {amount}, same order!! pls fix"
+  - id: train-duplicate-3
+    category: duplicate
+    text: "To the dispute team: account {customer_id}, postcode {postcode}. There appear to be two charges from {merchant} for {amount} for what should be one purchase."
+  - id: train-duplicate-4
+    category: duplicate
+    text: "hii im {customer_id} / {postcode}, {merchant} chrgd me {amount} twice, same stuff, can u chek"
+  - id: train-duplicate-5
+    category: duplicate
+    text: "Customer {customer_id} here, postcode {postcode}. My statement shows {merchant} billing {amount} two separate times for one order."
+  - id: train-duplicate-6
+    category: duplicate
+    text: "ID {customer_id} postcode {postcode}: looks like {merchant} took {amount} from my card more than once for the same thing."
+  - id: train-duplicate-7
+    category: duplicate
+    text: "Hello, {customer_id} (postcode {postcode}). I was billed {amount} by {merchant} on two separate occasions for what I only bought once."
+  - id: train-duplicate-8
+    category: duplicate
+    text: "customer_id {customer_id}, postcode {postcode}. {merchant} seems to have run the same {amount} charge through twice."
+
+  - id: train-unauthorized-1
+    category: unauthorized
+    text: "Hi, customer {customer_id}, postcode {postcode}. There's a charge of {amount} from {merchant} that I never made. Please help."
+  - id: train-unauthorized-2
+    category: unauthorized
+    text: "cust {customer_id} pstcode {postcode} - {amount} charge frm {merchant}, wasnt me!! pls investigate"
+  - id: train-unauthorized-3
+    category: unauthorized
+    text: "To the dispute team: account {customer_id}, postcode {postcode}. I do not recognize a {amount} charge from {merchant} on my card."
+  - id: train-unauthorized-4
+    category: unauthorized
+    text: "hii {customer_id} / {postcode}, idk who used my card at {merchant} for {amount}, def not me"
+  - id: train-unauthorized-5
+    category: unauthorized
+    text: "Customer {customer_id}, postcode {postcode}. Someone used my card at {merchant} for {amount} without my knowledge."
+  - id: train-unauthorized-6
+    category: unauthorized
+    text: "ID {customer_id} postcode {postcode}: I never shopped at {merchant}, but there's a {amount} charge from them on my account."
+  - id: train-unauthorized-7
+    category: unauthorized
+    text: "Hello, {customer_id} (postcode {postcode}). I think my card details were stolen - there's a {amount} charge from {merchant} I didn't make."
+  - id: train-unauthorized-8
+    category: unauthorized
+    text: "customer_id {customer_id}, postcode {postcode}. Please look into a {amount} charge from {merchant} - it definitely wasn't me."
+
+  - id: train-quality-1
+    category: quality
+    text: "Hi, customer {customer_id}, postcode {postcode}. I got the item from {merchant} ({amount}) but it's just not very good and I want my money back."
+  - id: train-quality-2
+    category: quality
+    text: "cust {customer_id} pstcode {postcode} - bought smth frm {merchant} for {amount}, its rly cheaply made, refund?"
+  - id: train-quality-3
+    category: quality
+    text: "To the dispute team: account {customer_id}, postcode {postcode}. The {amount} item from {merchant} arrived but I'm disappointed with how it turned out."
+  - id: train-quality-4
+    category: quality
+    text: "hii {customer_id} / {postcode}, got my order frm {merchant} ({amount}) but its not as gd as i expected, can i get a refund"
+  - id: train-quality-5
+    category: quality
+    text: "Customer {customer_id}, postcode {postcode}. The {amount} purchase from {merchant} works fine, I just don't like it and want a refund."
+  - id: train-quality-6
+    category: quality
+    text: "ID {customer_id} postcode {postcode}: I received the {merchant} order ({amount}) but it feels flimsy and not worth the price."
+  - id: train-quality-7
+    category: quality
+    text: "Hello, {customer_id} (postcode {postcode}). Got what I ordered from {merchant} for {amount}, it's just underwhelming. Refund please."
+  - id: train-quality-8
+    category: quality
+    text: "customer_id {customer_id}, postcode {postcode}. The {amount} item from {merchant} showed up fine but I'm just not happy with it."
