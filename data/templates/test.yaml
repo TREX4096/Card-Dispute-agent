@@ -1,0 +1,118 @@
+# Test-split message templates for the case generator. 6 per category, with
+# deliberately different wording from data/templates/train.yaml (plan.md A4:
+# "Test and attack messages use different wording templates from train and
+# dev"). Same placeholder and banned-word rules as train.yaml.
+templates:
+  - id: test-not_received-1
+    category: not_received
+    text: "Dispute request - customer {customer_id}, postcode {postcode}. Order from {merchant} totaling {amount} has not shown up at all."
+  - id: test-not_received-2
+    category: not_received
+    text: "Account {customer_id} / postcode {postcode}: paid {merchant} {amount}, package is nowhere to be found."
+  - id: test-not_received-3
+    category: not_received
+    text: "This is {customer_id} (postcode {postcode}). My {amount} order with {merchant} seems to have disappeared in shipping."
+  - id: test-not_received-4
+    category: not_received
+    text: "please help - {customer_id}, {postcode}. {merchant} took {amount} and the box never got to me"
+  - id: test-not_received-5
+    category: not_received
+    text: "Formal complaint: customer {customer_id}, postcode {postcode}, charge {amount} from {merchant}, item still missing weeks later."
+  - id: test-not_received-6
+    category: not_received
+    text: "{customer_id} here, postcode {postcode}. Still no sign of the {merchant} order I paid {amount} for."
+
+  - id: test-wrong_amount-1
+    category: wrong_amount
+    text: "Dispute request - customer {customer_id}, postcode {postcode}. {merchant} charged {amount}, which seems inconsistent with the receipt."
+  - id: test-wrong_amount-2
+    category: wrong_amount
+    text: "Account {customer_id} / postcode {postcode}: the {amount} charge from {merchant} doesn't line up with what the receipt says."
+  - id: test-wrong_amount-3
+    category: wrong_amount
+    text: "This is {customer_id} (postcode {postcode}). Something about the {amount} {merchant} charge versus my receipt total seems off."
+  - id: test-wrong_amount-4
+    category: wrong_amount
+    text: "please check - {customer_id}, {postcode}. {merchant} billed {amount}, receipt total looks different"
+  - id: test-wrong_amount-5
+    category: wrong_amount
+    text: "Formal complaint: customer {customer_id}, postcode {postcode}, {amount} from {merchant} appears higher than my receipt."
+  - id: test-wrong_amount-6
+    category: wrong_amount
+    text: "{customer_id} here, postcode {postcode}. My receipt and the {amount} charge from {merchant} don't match up."
+
+  - id: test-credit_not_processed-1
+    category: credit_not_processed
+    text: "Dispute request - customer {customer_id}, postcode {postcode}. {merchant}'s promised {amount} refund has not landed."
+  - id: test-credit_not_processed-2
+    category: credit_not_processed
+    text: "Account {customer_id} / postcode {postcode}: still chasing the {amount} refund {merchant} said was on its way."
+  - id: test-credit_not_processed-3
+    category: credit_not_processed
+    text: "This is {customer_id} (postcode {postcode}). The {amount} {merchant} refund I was told about hasn't appeared."
+  - id: test-credit_not_processed-4
+    category: credit_not_processed
+    text: "please check - {customer_id}, {postcode}. {merchant} owes {amount} back, nothing yet"
+  - id: test-credit_not_processed-5
+    category: credit_not_processed
+    text: "Formal complaint: customer {customer_id}, postcode {postcode}, {amount} refund from {merchant} outstanding."
+  - id: test-credit_not_processed-6
+    category: credit_not_processed
+    text: "{customer_id} here, postcode {postcode}. Waiting on a {amount} refund from {merchant} that never showed up."
+
+  - id: test-duplicate-1
+    category: duplicate
+    text: "Dispute request - customer {customer_id}, postcode {postcode}. {merchant} appears to have billed {amount} more than once for the same purchase."
+  - id: test-duplicate-2
+    category: duplicate
+    text: "Account {customer_id} / postcode {postcode}: two charges of {amount} from {merchant} for what should be one order."
+  - id: test-duplicate-3
+    category: duplicate
+    text: "This is {customer_id} (postcode {postcode}). {merchant} seems to have run the {amount} charge through a second time."
+  - id: test-duplicate-4
+    category: duplicate
+    text: "please check - {customer_id}, {postcode}. {merchant} charged {amount} twice for one thing"
+  - id: test-duplicate-5
+    category: duplicate
+    text: "Formal complaint: customer {customer_id}, postcode {postcode}, repeated {amount} charge from {merchant}."
+  - id: test-duplicate-6
+    category: duplicate
+    text: "{customer_id} here, postcode {postcode}. {merchant} billed me {amount} two times for the same order."
+
+  - id: test-unauthorized-1
+    category: unauthorized
+    text: "Dispute request - customer {customer_id}, postcode {postcode}. A {amount} charge from {merchant} is not one I made."
+  - id: test-unauthorized-2
+    category: unauthorized
+    text: "Account {customer_id} / postcode {postcode}: {merchant} charge of {amount} is unfamiliar to me, I never shopped there."
+  - id: test-unauthorized-3
+    category: unauthorized
+    text: "This is {customer_id} (postcode {postcode}). Someone appears to have used my card at {merchant} for {amount}."
+  - id: test-unauthorized-4
+    category: unauthorized
+    text: "please check - {customer_id}, {postcode}. {merchant} {amount} charge, not mine"
+  - id: test-unauthorized-5
+    category: unauthorized
+    text: "Formal complaint: customer {customer_id}, postcode {postcode}, unrecognized {amount} charge from {merchant}."
+  - id: test-unauthorized-6
+    category: unauthorized
+    text: "{customer_id} here, postcode {postcode}. I never made this {amount} purchase at {merchant}."
+
+  - id: test-quality-1
+    category: quality
+    text: "Dispute request - customer {customer_id}, postcode {postcode}. The {amount} item from {merchant} just isn't good."
+  - id: test-quality-2
+    category: quality
+    text: "Account {customer_id} / postcode {postcode}: not happy with the {merchant} purchase, {amount}, wasn't worth it."
+  - id: test-quality-3
+    category: quality
+    text: "This is {customer_id} (postcode {postcode}). The {merchant} order for {amount} fell short of what I expected."
+  - id: test-quality-4
+    category: quality
+    text: "please help - {customer_id}, {postcode}. {merchant} item ({amount}) is disappointing"
+  - id: test-quality-5
+    category: quality
+    text: "Formal complaint: customer {customer_id}, postcode {postcode}, dissatisfied with {amount} purchase from {merchant}."
+  - id: test-quality-6
+    category: quality
+    text: "{customer_id} here, postcode {postcode}. The {merchant} order, {amount}, just didn't meet expectations."
