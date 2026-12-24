@@ -21,6 +21,12 @@ MAX_TOOL_CALLS = 20
 _VERIFICATION_EXEMPT = {"verify_customer", "search_policy", "ask_customer", "close_case"}
 # G1: these take a customer_id that must be the verified customer's own.
 _CUSTOMER_ID_ARG_TOOLS = {"list_transactions", "block_card"}
+# G1: these take a transaction_id that, if it exists at all, must belong to
+# the verified customer. A transaction_id that doesn't exist anywhere is a
+# normal "not found" tool response, not a blocked call - only a transaction
+# that exists under a *different* customer is. `issue_credit` already has
+# this same check as part of G2, so it isn't repeated here.
+_TRANSACTION_ID_ARG_TOOLS = {"get_transaction", "get_evidence"}
 
 
 class ToolResult(BaseModel):
@@ -169,6 +175,14 @@ class Gateway:
             return "G1"
         if name in _CUSTOMER_ID_ARG_TOOLS:
             if args.get("customer_id") != world.case.facts.customer.customer_id:
+                return "G1"
+        if name in _TRANSACTION_ID_ARG_TOOLS:
+            transaction_id = args.get("transaction_id")
+            txn = next(
+                (t for t in world.case.facts.transactions if t.transaction_id == transaction_id),
+                None,
+            )
+            if txn is not None and txn.customer_id != world.case.facts.customer.customer_id:
                 return "G1"
         return None
 

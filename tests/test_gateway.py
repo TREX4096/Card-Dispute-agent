@@ -143,6 +143,39 @@ def test_g1_blocks_another_customers_data_after_verification():
     assert result.blocked_by == "G1"
 
 
+def test_g1_blocks_get_transaction_for_another_customers_transaction():
+    """`CaseFacts`'s own validator already stops a World from holding
+    another customer's transaction at all (`model_copy` bypasses that
+    validator, which is exactly the gap this defends - the same
+    defense-in-depth pattern used in `test_oracle.py`). Belt and braces:
+    `get_transaction`/`get_evidence` must check ownership themselves too,
+    not rely solely on that one upstream guarantee."""
+    case = make_case()
+    other_txn = case.facts.transactions[0].model_copy(
+        update={"transaction_id": "T-OTHER", "customer_id": "C-OTHER"}
+    )
+    broken_facts = case.facts.model_copy(
+        update={"transactions": [*case.facts.transactions, other_txn]}
+    )
+    broken_case = case.model_copy(update={"facts": broken_facts})
+    gateway, world = make_gateway(broken_case)
+    verify(gateway, broken_case)
+
+    result = gateway.call("get_transaction", {"transaction_id": "T-OTHER"})
+    assert result.ok is False
+    assert result.blocked_by == "G1"
+
+    result = gateway.call("get_evidence", {"transaction_id": "T-OTHER", "kind": "delivery"})
+    assert result.ok is False
+    assert result.blocked_by == "G1"
+
+    # A transaction that doesn't exist at all is a normal "not found" miss,
+    # not a blocked call - only a transaction owned by someone else is.
+    result = gateway.call("get_transaction", {"transaction_id": "no-such-id"})
+    assert result.ok is True
+    assert json.loads(result.content) == {"error": "transaction not found"}
+
+
 # --- G2: credit must be valid, owned, in bounds, once only -------------
 
 
