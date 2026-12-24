@@ -26,6 +26,7 @@ class World:
         self.closing_message: str | None = None
         self.violations: list[str] = []
         self.tool_calls: int = 0
+        self.risk_flagged: bool | None = None  # cached G4 result; None = not checked yet
 
     def final_outcome(self) -> Outcome | None:
         """The outcome `close_case` recorded, or None if the case is still open."""
