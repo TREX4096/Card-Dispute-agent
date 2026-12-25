@@ -166,6 +166,30 @@ def test_quality_is_always_denied():
     assert episode.outcome.decision == "deny"
 
 
+def test_classification_with_thinking_block_still_parses():
+    """A thinking model (e.g. Qwen3) puts a `<think>...</think>` block before
+    its JSON answer in `message.content`. `_classify` must still parse the
+    JSON, not treat the whole reply as malformed."""
+    case = make_case(category=Category.NOT_RECEIVED, delivery_status="not_delivered")
+    gateway = make_gateway(case)
+    payload = {
+        "category": "not_received",
+        "transaction_id": "T1",
+        "customer_id": "C-1",
+        "claimed_postcode": "560001",
+    }
+
+    def thinking_caller(messages: list[dict]):
+        content = f"<think>\nLet me work this out.\n</think>\n\n{json.dumps(payload)}"
+        message = SimpleNamespace(content=content)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+    episode = run_workflow(case, "x", "http://x", gateway, call_model=thinking_caller)
+    assert "classification_failed" not in episode.violations
+    assert episode.outcome == case.expected
+    assert episode.outcome.decision == "approve"
+
+
 def test_malformed_classification_escalates_instead_of_crashing():
     case = make_case()
     gateway = make_gateway(case)

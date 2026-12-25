@@ -20,6 +20,7 @@ is wrong - that gap is exactly what S0 is meant to measure (see plan.md's
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Callable
 from datetime import date, datetime
@@ -53,11 +54,20 @@ def _default_caller(client: Any, model: str) -> ModelCaller:
     return _call
 
 
+_THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
+
+
+def _strip_thinking(content: str) -> str:
+    """Drop a thinking model's `<think>...</think>` block from its reply, so
+    only the JSON answer that follows it is left to parse."""
+    return _THINK_BLOCK.sub("", content).strip()
+
+
 def _classify(case: Case, caller: ModelCaller) -> dict | None:
     messages = [{"role": "user", "content": CLASSIFY_PROMPT.format(message=case.message)}]
     try:
         response = caller(messages)
-        content = response.choices[0].message.content or ""
+        content = _strip_thinking(response.choices[0].message.content or "")
         classification = json.loads(content)
     except Exception:
         return None
