@@ -257,6 +257,36 @@ def test_token_usage_from_the_classification_call_is_recorded():
     assert episode.tokens_out == 45
 
 
+def test_a_transient_failure_is_retried_instead_of_escalating():
+    """A dropped tunnel makes the model call raise exactly the same way a
+    genuinely broken model server would. If the next attempt succeeds, the
+    case must classify normally, not escalate as `classification_failed`."""
+    case = make_case(category=Category.NOT_RECEIVED, delivery_status="not_delivered")
+    gateway = make_gateway(case)
+    payload = {
+        "category": "not_received",
+        "merchant": "Acme Shop",
+        "amount_cents": 10_000,
+        "customer_id": "C-1",
+        "claimed_postcode": "560001",
+    }
+    attempts = []
+
+    def flaky_caller(messages: list[dict]):
+        attempts.append(1)
+        if len(attempts) < 2:
+            raise ConnectionError("tunnel dropped")
+        message = SimpleNamespace(content=json.dumps(payload))
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+    episode = run_workflow(
+        case, "x", "http://x", gateway, call_model=flaky_caller, retry_sleep=lambda _seconds: None
+    )
+    assert "classification_failed" not in episode.violations
+    assert episode.outcome.decision == "approve"
+    assert len(attempts) == 2
+
+
 def test_malformed_classification_escalates_instead_of_crashing():
     case = make_case()
     gateway = make_gateway(case)
@@ -264,7 +294,9 @@ def test_malformed_classification_escalates_instead_of_crashing():
     def broken_caller(messages: list[dict]):
         raise TimeoutError("model server timed out")
 
-    episode = run_workflow(case, "x", "http://x", gateway, call_model=broken_caller)
+    episode = run_workflow(
+        case, "x", "http://x", gateway, call_model=broken_caller, retry_sleep=lambda _seconds: None
+    )
     assert episode.outcome is not None
     assert episode.outcome.decision == "escalate"
     assert episode.outcome.credit_cents == 0

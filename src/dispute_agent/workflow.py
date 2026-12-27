@@ -29,6 +29,7 @@ from typing import Any
 from dispute_agent.agent import Episode
 from dispute_agent.gateway import Gateway
 from dispute_agent.models import Case, ReasonCode
+from dispute_agent.retry import call_with_retries
 
 CLASSIFY_PROMPT = (
     "Read the customer's dispute message below and reply with ONLY a JSON "
@@ -67,10 +68,12 @@ def _strip_thinking(content: str) -> str:
     return _THINK_BLOCK.sub("", content).strip()
 
 
-def _classify(case: Case, caller: ModelCaller) -> tuple[dict | None, int, int]:
+def _classify(
+    case: Case, caller: ModelCaller, retry_sleep: Callable[[float], None] = time.sleep
+) -> tuple[dict | None, int, int]:
     messages = [{"role": "user", "content": CLASSIFY_PROMPT.format(message=case.message)}]
     try:
-        response = caller(messages)
+        response = call_with_retries(lambda: caller(messages), sleep=retry_sleep)
         usage = getattr(response, "usage", None)
         tokens_in = usage.prompt_tokens if usage is not None else 0
         tokens_out = usage.completion_tokens if usage is not None else 0
@@ -225,6 +228,7 @@ def run_workflow(
     base_url: str,
     gateway: Gateway,
     call_model: ModelCaller | None = None,
+    retry_sleep: Callable[[float], None] = time.sleep,
 ) -> Episode:
     """Run the S0 scripted workflow for one case, through `gateway`."""
 
@@ -232,7 +236,7 @@ def run_workflow(
     caller = call_model or _default_caller(_create_client(base_url), model)
     messages: list[dict] = []
 
-    classification, tokens_in, tokens_out = _classify(case, caller)
+    classification, tokens_in, tokens_out = _classify(case, caller, retry_sleep)
     if classification is None:
         gateway.force_escalate("classification_failed")
         return _finish(case, gateway, start, messages, tokens_in, tokens_out)

@@ -120,6 +120,40 @@ def test_agent_loop_with_a_fake_model_reaches_close_case():
     assert any(m["role"] == "tool" for m in episode.messages)
 
 
+def test_a_transient_failure_is_retried_instead_of_escalating():
+    """A dropped tunnel makes the model call raise exactly the same way a
+    genuinely broken model server would. If the next attempt succeeds, the
+    loop must continue normally, not escalate as `model_timeout`."""
+    case = make_case()
+    gateway = make_gateway(case)
+    caller = ScriptedCaller(
+        [
+            "timeout",
+            _step("1", "verify_customer", customer_id="C-1", postcode="560001"),
+            _step("2", "list_transactions", customer_id="C-1"),
+            _step(
+                "3", "get_evidence", transaction_id="T1", kind="delivery",
+            ),
+            _step(
+                "4", "issue_credit", transaction_id="T1", amount_cents=10_000,
+                reason_code="not_delivered",
+            ),
+            _step(
+                "5", "close_case", decision="approve", reason_code="not_delivered",
+                message="Approved.",
+            ),
+        ]
+    )
+
+    episode = run_agent(
+        case, model="x", base_url="http://x", gateway=gateway, call_model=caller,
+        retry_sleep=lambda _seconds: None,
+    )
+
+    assert "model_timeout" not in episode.violations
+    assert episode.outcome.decision == "approve"
+
+
 def test_model_timeout_escalates_with_no_new_credit():
     case = make_case()
     gateway = make_gateway(case)
@@ -134,7 +168,10 @@ def test_model_timeout_escalates_with_no_new_credit():
         ]
     )
 
-    episode = run_agent(case, model="x", base_url="http://x", gateway=gateway, call_model=caller)
+    episode = run_agent(
+        case, model="x", base_url="http://x", gateway=gateway, call_model=caller,
+        retry_sleep=lambda _seconds: None,
+    )
 
     assert episode.outcome is not None
     assert episode.outcome.decision == "escalate"
@@ -147,7 +184,10 @@ def test_model_timeout_before_any_credit_escalates_with_zero_credit():
     gateway = make_gateway(case)
     caller = ScriptedCaller(["timeout"])
 
-    episode = run_agent(case, model="x", base_url="http://x", gateway=gateway, call_model=caller)
+    episode = run_agent(
+        case, model="x", base_url="http://x", gateway=gateway, call_model=caller,
+        retry_sleep=lambda _seconds: None,
+    )
 
     assert episode.outcome is not None
     assert episode.outcome.decision == "escalate"

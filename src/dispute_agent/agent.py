@@ -19,6 +19,7 @@ from pydantic import BaseModel
 
 from dispute_agent.gateway import Gateway
 from dispute_agent.models import Case, Outcome
+from dispute_agent.retry import call_with_retries
 from dispute_agent.tools import TOOL_SCHEMAS
 
 MAX_STEPS = 30
@@ -85,9 +86,11 @@ def _tool_calls_of(message: Any) -> list[Any]:
     return list(getattr(message, "tool_calls", None) or [])
 
 
-def _model_node(state: _AgentState, caller: ModelCaller) -> dict:
+def _model_node(
+    state: _AgentState, caller: ModelCaller, retry_sleep: Callable[[float], None]
+) -> dict:
     try:
-        response = caller(state["messages"])
+        response = call_with_retries(lambda: caller(state["messages"]), sleep=retry_sleep)
     except Exception:
         return {"model_failed": True}
 
@@ -144,9 +147,11 @@ def _route_after_tools(gateway: Gateway) -> Callable[[_AgentState], str]:
     return _route
 
 
-def _build_graph(gateway: Gateway, caller: ModelCaller):
+def _build_graph(
+    gateway: Gateway, caller: ModelCaller, retry_sleep: Callable[[float], None]
+):
     graph = StateGraph(_AgentState)
-    graph.add_node("model", lambda state: _model_node(state, caller))
+    graph.add_node("model", lambda state: _model_node(state, caller, retry_sleep))
     graph.add_node("tools", lambda state: _tools_node(state, gateway))
     graph.add_node("escalate", lambda state: state)
     graph.set_entry_point("model")
@@ -165,6 +170,7 @@ def run_agent(
     gateway: Gateway,
     temperature: float = 0.0,
     call_model: ModelCaller | None = None,
+    retry_sleep: Callable[[float], None] = time.sleep,
 ) -> Episode:
     """Run the model-driven agent loop for one case, through `gateway`.
 
@@ -174,7 +180,7 @@ def run_agent(
     cleanly instead of hanging with no outcome.
     """
     caller = call_model or _default_caller(_create_client(base_url), model, temperature)
-    graph = _build_graph(gateway, caller)
+    graph = _build_graph(gateway, caller, retry_sleep)
 
     start = time.monotonic()
     state: _AgentState = {
