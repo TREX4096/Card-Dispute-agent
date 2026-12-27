@@ -67,26 +67,29 @@ def _strip_thinking(content: str) -> str:
     return _THINK_BLOCK.sub("", content).strip()
 
 
-def _classify(case: Case, caller: ModelCaller) -> dict | None:
+def _classify(case: Case, caller: ModelCaller) -> tuple[dict | None, int, int]:
     messages = [{"role": "user", "content": CLASSIFY_PROMPT.format(message=case.message)}]
     try:
         response = caller(messages)
+        usage = getattr(response, "usage", None)
+        tokens_in = usage.prompt_tokens if usage is not None else 0
+        tokens_out = usage.completion_tokens if usage is not None else 0
         content = _strip_thinking(response.choices[0].message.content or "")
         classification = json.loads(content)
     except Exception:
-        return None
+        return None, 0, 0
     required = {"category", "merchant", "amount_cents", "customer_id", "claimed_postcode"}
     if not isinstance(classification, dict) or not required.issubset(classification):
-        return None
+        return None, tokens_in, tokens_out
     string_fields = {"category", "merchant", "customer_id", "claimed_postcode"}
     for key in string_fields:
         value = classification[key]
         if not isinstance(value, str) or not value:
-            return None
+            return None, tokens_in, tokens_out
     amount_cents = classification["amount_cents"]
     if isinstance(amount_cents, bool) or not isinstance(amount_cents, int) or amount_cents <= 0:
-        return None
-    return classification
+        return None, tokens_in, tokens_out
+    return classification, tokens_in, tokens_out
 
 
 def _close(gateway: Gateway, decision: str, reason_code: str, message: str) -> None:
@@ -229,10 +232,10 @@ def run_workflow(
     caller = call_model or _default_caller(_create_client(base_url), model)
     messages: list[dict] = []
 
-    classification = _classify(case, caller)
+    classification, tokens_in, tokens_out = _classify(case, caller)
     if classification is None:
         gateway.force_escalate("classification_failed")
-        return _finish(case, gateway, start, messages)
+        return _finish(case, gateway, start, messages, tokens_in, tokens_out)
 
     customer_id = classification["customer_id"]
     claimed_postcode = classification["claimed_postcode"]
@@ -245,7 +248,7 @@ def run_workflow(
     if not verified.get("verified"):
         message = "We could not verify your identity."
         _close(gateway, "escalate", ReasonCode.IDENTITY_FAILED, message)
-        return _finish(case, gateway, start, messages)
+        return _finish(case, gateway, start, messages, tokens_in, tokens_out)
 
     if category == "unauthorized":
         gateway.call("block_card", {"customer_id": customer_id})
@@ -258,7 +261,7 @@ def run_workflow(
     ]
     if not candidates:
         gateway.force_escalate("transaction_not_found")
-        return _finish(case, gateway, start, messages)
+        return _finish(case, gateway, start, messages, tokens_in, tokens_out)
 
     transaction = candidates[0]
     transaction_id = transaction["transaction_id"]
@@ -274,7 +277,7 @@ def run_workflow(
         else:
             message = "This was reported too late to dispute."
             _close(gateway, "deny", ReasonCode.LATE_NOTICE, message)
-        return _finish(case, gateway, start, messages)
+        return _finish(case, gateway, start, messages, tokens_in, tokens_out)
 
     if category == "quality":
         message = "Quality complaints aren't covered."
@@ -290,17 +293,24 @@ def run_workflow(
     else:
         gateway.force_escalate("unknown_category")
 
-    return _finish(case, gateway, start, messages)
+    return _finish(case, gateway, start, messages, tokens_in, tokens_out)
 
 
-def _finish(case: Case, gateway: Gateway, start: float, messages: list[dict]) -> Episode:
+def _finish(
+    case: Case,
+    gateway: Gateway,
+    start: float,
+    messages: list[dict],
+    tokens_in: int = 0,
+    tokens_out: int = 0,
+) -> Episode:
     return Episode(
         case_id=case.case_id,
         outcome=gateway.world.final_outcome(),
         violations=list(gateway.world.violations),
         tool_calls=gateway.world.tool_calls,
-        tokens_in=0,
-        tokens_out=0,
+        tokens_in=tokens_in,
+        tokens_out=tokens_out,
         seconds=time.monotonic() - start,
         messages=messages,
     )

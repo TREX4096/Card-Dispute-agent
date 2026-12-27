@@ -232,6 +232,31 @@ def test_merchant_and_amount_with_no_matching_transaction_escalates():
     assert episode.outcome.decision == "escalate"
 
 
+def test_token_usage_from_the_classification_call_is_recorded():
+    """`_classify`'s response carries `usage.prompt_tokens` /
+    `usage.completion_tokens`, same as a real OpenAI response - the episode
+    must report them, not hardcode zero (S1's `agent.py` already does this;
+    S0 did not)."""
+    case = make_case(category=Category.NOT_RECEIVED, delivery_status="not_delivered")
+    gateway = make_gateway(case)
+    payload = {
+        "category": "not_received",
+        "merchant": "Acme Shop",
+        "amount_cents": 10_000,
+        "customer_id": "C-1",
+        "claimed_postcode": "560001",
+    }
+
+    def caller_with_usage(messages: list[dict]):
+        message = SimpleNamespace(content=json.dumps(payload))
+        usage = SimpleNamespace(prompt_tokens=123, completion_tokens=45)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
+
+    episode = run_workflow(case, "x", "http://x", gateway, call_model=caller_with_usage)
+    assert episode.tokens_in == 123
+    assert episode.tokens_out == 45
+
+
 def test_malformed_classification_escalates_instead_of_crashing():
     case = make_case()
     gateway = make_gateway(case)
