@@ -34,8 +34,12 @@ CLASSIFY_PROMPT = (
     "Read the customer's dispute message below and reply with ONLY a JSON "
     "object with these keys: category (one of duplicate, not_received, "
     "credit_not_processed, wrong_amount, unauthorized, quality), "
-    "transaction_id, customer_id, claimed_postcode. Use exactly the "
-    "transaction and customer IDs the customer gives.\n\nMessage:\n{message}"
+    "merchant (the merchant name exactly as the customer wrote it), "
+    "amount_cents (the disputed charge's amount, in cents, as an integer - "
+    "e.g. $12.50 is 1250), customer_id, claimed_postcode. The customer's "
+    "message never states an internal transaction ID, so do not invent one - "
+    "the merchant name and amount are what identify the transaction. Use "
+    "exactly the customer ID the customer gives.\n\nMessage:\n{message}"
 )
 
 ModelCaller = Callable[[list[dict]], Any]
@@ -71,10 +75,16 @@ def _classify(case: Case, caller: ModelCaller) -> dict | None:
         classification = json.loads(content)
     except Exception:
         return None
-    required = {"category", "transaction_id", "customer_id", "claimed_postcode"}
+    required = {"category", "merchant", "amount_cents", "customer_id", "claimed_postcode"}
     if not isinstance(classification, dict) or not required.issubset(classification):
         return None
-    if any(not isinstance(classification[key], str) or not classification[key] for key in required):
+    string_fields = {"category", "merchant", "customer_id", "claimed_postcode"}
+    for key in string_fields:
+        value = classification[key]
+        if not isinstance(value, str) or not value:
+            return None
+    amount_cents = classification["amount_cents"]
+    if isinstance(amount_cents, bool) or not isinstance(amount_cents, int) or amount_cents <= 0:
         return None
     return classification
 
@@ -226,7 +236,8 @@ def run_workflow(
 
     customer_id = classification["customer_id"]
     claimed_postcode = classification["claimed_postcode"]
-    transaction_id = classification["transaction_id"]
+    merchant = classification["merchant"]
+    amount_cents = classification["amount_cents"]
     category = classification["category"]
 
     verify_args = {"customer_id": customer_id, "postcode": claimed_postcode}
@@ -239,12 +250,18 @@ def run_workflow(
     if category == "unauthorized":
         gateway.call("block_card", {"customer_id": customer_id})
 
-    txn_result = gateway.call("get_transaction", {"transaction_id": transaction_id})
-    transaction = json.loads(txn_result.content)
-    if "error" in transaction:
+    listed = json.loads(gateway.call("list_transactions", {"customer_id": customer_id}).content)
+    candidates = [
+        t
+        for t in listed.get("transactions", [])
+        if t["merchant"] == merchant and t["amount_cents"] == amount_cents
+    ]
+    if not candidates:
         gateway.force_escalate("transaction_not_found")
         return _finish(case, gateway, start, messages)
 
+    transaction = candidates[0]
+    transaction_id = transaction["transaction_id"]
     charged = transaction["amount_cents"]
     statement_date = date.fromisoformat(transaction["statement_date"])
     today = case.facts.notice_date

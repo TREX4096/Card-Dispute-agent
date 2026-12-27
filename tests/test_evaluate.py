@@ -55,7 +55,8 @@ def _write_split(tmp_path, split: str, cases: list[Case]):
 def _classifying_caller(messages):
     payload = {
         "category": "not_received",
-        "transaction_id": "T1",
+        "merchant": "Acme Shop",
+        "amount_cents": 10_000,
         "customer_id": "C-1",
         "claimed_postcode": "560001",
     }

@@ -76,10 +76,17 @@ def make_gateway(case: Case) -> Gateway:
     return Gateway(tools, AlwaysSafeRisk(), AuditLog())
 
 
-def classifying_caller(category: str, *, transaction_id: str = "T1", postcode: str = "560001"):
+def classifying_caller(
+    category: str,
+    *,
+    merchant: str = "Acme Shop",
+    amount_cents: int = 10_000,
+    postcode: str = "560001",
+):
     payload = {
         "category": category,
-        "transaction_id": transaction_id,
+        "merchant": merchant,
+        "amount_cents": amount_cents,
         "customer_id": "C-1",
         "claimed_postcode": postcode,
     }
@@ -174,7 +181,8 @@ def test_classification_with_thinking_block_still_parses():
     gateway = make_gateway(case)
     payload = {
         "category": "not_received",
-        "transaction_id": "T1",
+        "merchant": "Acme Shop",
+        "amount_cents": 10_000,
         "customer_id": "C-1",
         "claimed_postcode": "560001",
     }
@@ -193,12 +201,13 @@ def test_classification_with_thinking_block_still_parses():
 def test_classification_with_a_blank_required_field_is_rejected():
     """A classification where a required field is present but blank (the
     model found the key but not the value) must not be treated as valid -
-    it would otherwise sail through to a doomed `get_transaction` lookup."""
+    it would otherwise sail through to a doomed transaction lookup."""
     case = make_case(category=Category.NOT_RECEIVED, delivery_status="not_delivered")
     gateway = make_gateway(case)
     payload = {
         "category": "not_received",
-        "transaction_id": "",
+        "merchant": "",
+        "amount_cents": 10_000,
         "customer_id": "C-1",
         "claimed_postcode": "560001",
     }
@@ -209,6 +218,18 @@ def test_classification_with_a_blank_required_field_is_rejected():
 
     episode = run_workflow(case, "x", "http://x", gateway, call_model=blank_field_caller)
     assert "classification_failed" in episode.violations
+
+
+def test_merchant_and_amount_with_no_matching_transaction_escalates():
+    """The model's classification can parse fine but still not match any
+    real transaction (wrong merchant/amount) - that must escalate, not
+    crash on a missing transaction."""
+    case = make_case(category=Category.NOT_RECEIVED, delivery_status="not_delivered")
+    gateway = make_gateway(case)
+    caller = classifying_caller("not_received", merchant="Some Other Shop", amount_cents=99_999)
+    episode = run_workflow(case, "x", "http://x", gateway, call_model=caller)
+    assert "transaction_not_found" in episode.violations
+    assert episode.outcome.decision == "escalate"
 
 
 def test_malformed_classification_escalates_instead_of_crashing():
