@@ -74,6 +74,8 @@ def _classify(case: Case, caller: ModelCaller) -> dict | None:
     required = {"category", "transaction_id", "customer_id", "claimed_postcode"}
     if not isinstance(classification, dict) or not required.issubset(classification):
         return None
+    if any(not isinstance(classification[key], str) or not classification[key] for key in required):
+        return None
     return classification
 
 

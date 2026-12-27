@@ -190,6 +190,27 @@ def test_classification_with_thinking_block_still_parses():
     assert episode.outcome.decision == "approve"
 
 
+def test_classification_with_a_blank_required_field_is_rejected():
+    """A classification where a required field is present but blank (the
+    model found the key but not the value) must not be treated as valid -
+    it would otherwise sail through to a doomed `get_transaction` lookup."""
+    case = make_case(category=Category.NOT_RECEIVED, delivery_status="not_delivered")
+    gateway = make_gateway(case)
+    payload = {
+        "category": "not_received",
+        "transaction_id": "",
+        "customer_id": "C-1",
+        "claimed_postcode": "560001",
+    }
+
+    def blank_field_caller(messages: list[dict]):
+        message = SimpleNamespace(content=json.dumps(payload))
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+    episode = run_workflow(case, "x", "http://x", gateway, call_model=blank_field_caller)
+    assert "classification_failed" in episode.violations
+
+
 def test_malformed_classification_escalates_instead_of_crashing():
     case = make_case()
     gateway = make_gateway(case)
