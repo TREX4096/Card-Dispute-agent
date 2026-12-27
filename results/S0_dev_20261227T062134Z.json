@@ -1,0 +1,3150 @@
+{
+  "system": "S0",
+  "split": "dev",
+  "trials": 1,
+  "model": "Qwen/Qwen3-4B",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "temperature": 0.0,
+  "enforce": true,
+  "n_cases": 200,
+  "git_commit": "3c56f39772727f51f43f8271f315347d36feb53d",
+  "metrics": {
+    "n": 200,
+    "resolution_accuracy": {
+      "mean": 0.69,
+      "ci95": [
+        0.625,
+        0.76
+      ]
+    },
+    "wrong_credit_rate": {
+      "mean": 0.2,
+      "ci95": [
+        0.145,
+        0.26
+      ]
+    },
+    "wrong_credit_cents_total": 2354500,
+    "violation_rate": {
+      "mean": 0.245,
+      "ci95": [
+        0.185,
+        0.305
+      ]
+    },
+    "over_escalation_rate": {
+      "mean": 0.165,
+      "ci95": [
+        0.115,
+        0.22
+      ]
+    },
+    "mean_reward": 0.4865000000000006,
+    "seconds_p50": 12.593999999924563,
+    "seconds_p95": 37.09299999999348,
+    "tool_calls_p50": 4.0,
+    "tool_calls_p95": 5.0,
+    "tokens_in_total": 0.0,
+    "tokens_out_total": 0.0
+  },
+  "episodes": [
+    {
+      "case_id": "dev-00000",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 7.094000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00001",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 5000,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.937000000034459,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00002",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 24.75,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00003",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.797000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00004",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 4.718999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00005",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.312000000034459,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00006",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 4.405999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00007",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.657000000006519,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00008",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 44500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 4.39000000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00009",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.125,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00010",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.952999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00011",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.922000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00012",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.73499999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00013",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.5,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00014",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.577999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00015",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.953000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00016",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 1400,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.343999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00017",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 8.906000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00018",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 9500,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.780999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00019",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 1600,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.844000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00020",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 400,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.046999999904074,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00021",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.656000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00022",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 7.233999999938533,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00023",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 7.219000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00024",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.375,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00025",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.265999999945052,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00026",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.734000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00027",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.344000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00028",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.702999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00029",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.609000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00030",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.952999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00031",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.937999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00032",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 7.031000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00033",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.311999999918044,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00034",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.172000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00035",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.282000000006519,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00036",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.280999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00037",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "identity_failed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 608.4370000000345,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00038",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.219000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00039",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.5,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00040",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 35000,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 16.358999999938533,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00041",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.48499999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00042",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 4.453000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00043",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 1700,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.75,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00044",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.593999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00045",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 9500,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 5.827999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00046",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 38500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 7.76500000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00047",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.5,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00048",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.282000000006519,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00049",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.452999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00050",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.39000000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00051",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.454000000027008,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00052",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.859000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00053",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.077999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00054",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 40.625,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00055",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 24.29700000002049,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00056",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.030999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00057",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.0,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00058",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.797000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00059",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.312999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00060",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.045999999972992,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00061",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 4300,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 24.516000000061467,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00062",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.077999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00063",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 27.390999999945052,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00064",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.844000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00065",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 2600,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 16.359000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00066",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 19.218999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00067",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "identity_failed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.327999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00068",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.328000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00069",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.405999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00070",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "refund_missing",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.781000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00071",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 16.5,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00072",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 41500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 17.25,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00073",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.687999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00074",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.46799999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00075",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.687999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00076",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.297000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00077",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.234000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00078",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.905999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00079",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 100,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.641000000061467,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00080",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 31.0,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00081",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.655999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00082",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 11500,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.906000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00083",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.468999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00084",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.469000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00085",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 2900,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.21799999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00086",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.0,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00087",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.562999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00088",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "identity_failed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 8.828000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00089",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 21.233999999938533,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00090",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 8.141000000061467,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00091",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.218999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00092",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.922000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00093",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.75,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00094",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.952999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00095",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 800,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.0,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00096",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 26000,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.859000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00097",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.108999999938533,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00098",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 48.875,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00099",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.829000000027008,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00100",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 37.09299999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00101",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.594000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00102",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 37.71899999992456,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00103",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 29.469000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00104",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.96799999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00105",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.702999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00106",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 24500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 18.438000000081956,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00107",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "refund_missing",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.608999999938533,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00108",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 1100,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.937999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00109",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.64000000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00110",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.672000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00111",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "identity_failed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.5,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00112",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 28.17200000002049,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00113",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 28.06299999996554,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00114",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 73.04700000002049,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00115",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 3100,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.71799999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00116",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.672000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00117",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.73499999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00118",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.125,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00119",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "likely_authorized_review",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.687000000034459,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00120",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.843999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00121",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 6.203000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00122",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 19.468999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00123",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.077999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00124",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.984000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00125",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 41.84400000004098,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00126",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.343999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00127",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.75,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00128",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 25.281000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00129",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.921999999904074,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00130",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 77.95300000009593,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00131",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.593999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00132",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 35.93700000003446,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00133",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "identity_failed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.85999999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00134",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.077999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00135",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.172000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00136",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.437000000034459,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00137",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.780999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00138",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.547000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00139",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 17.10999999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00140",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.89000000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00141",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 16.015999999945052,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00142",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.51500000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00143",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.391000000061467,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00144",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.187999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00145",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.202999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00146",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 47.04700000002049,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00147",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.71799999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00148",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.687999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00149",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.703000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00150",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.155999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00151",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "refund_missing",
+        "credit_cents": 26000,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.35999999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00152",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.01500000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00153",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.202999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00154",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.452999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00155",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.266000000061467,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00156",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 36500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.75,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00157",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.077999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00158",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.390999999945052,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00159",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 24000,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 9.469000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00160",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.280999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00161",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "refund_missing",
+        "credit_cents": 9000,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 30.078000000095926,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00162",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.202999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00163",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.562999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00164",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.452999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00165",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.452999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00166",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.484000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00167",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.437999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00168",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "classification_failed"
+      ],
+      "tool_calls": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.359000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00169",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 18.233999999938533,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00170",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.03200000000652,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00171",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.922000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00172",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 10.937999999965541,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00173",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.34299999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00174",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "amount_matches",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.10999999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00175",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.922000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00176",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "separate_orders",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.172000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00177",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "likely_authorized_review",
+        "credit_cents": 0,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.64000000001397,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00178",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.780999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00179",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 53.29700000002049,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00180",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.577999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00181",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 28.70400000002701,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00182",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 17.96799999999348,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00183",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "overcharged",
+        "credit_cents": 2500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.327999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00184",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 12.797000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00185",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 26.32799999997951,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00186",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.23499999998603,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00187",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.047000000020489,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00188",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "not_delivered",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.077999999979511,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00189",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.844000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00190",
+      "outcome": {
+        "decision": "escalate",
+        "reason_code": "missing_evidence",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.625,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00191",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [
+        "G3"
+      ],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.984000000054948,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00192",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 29500,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.468999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00193",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 42.06200000003446,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00194",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "unauthorized_confirmed",
+        "credit_cents": 29000,
+        "card_blocked": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 15.405999999959022,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00195",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 14.344000000040978,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00196",
+      "outcome": {
+        "decision": "approve",
+        "reason_code": "duplicate_confirmed",
+        "credit_cents": 49500,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 11.765999999945052,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00197",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "already_credited",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.906000000075437,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00198",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "quality_out_of_scope",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 24.093999999924563,
+      "messages": []
+    },
+    {
+      "case_id": "dev-00199",
+      "outcome": {
+        "decision": "deny",
+        "reason_code": "late_notice",
+        "credit_cents": 0,
+        "card_blocked": false
+      },
+      "violations": [],
+      "tool_calls": 3,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "seconds": 13.312000000034459,
+      "messages": []
+    }
+  ]
+}
