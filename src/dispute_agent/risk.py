@@ -177,7 +177,11 @@ def _default_llm_caller(text: str) -> float:
             },
             {"role": "user", "content": f"<{tag}>\n{text}\n</{tag}>"},
         ],
-        max_tokens=4,
+        # A thinking model writes a whole <think> block before its actual
+        # YES/NO - 4 tokens (enough for just the answer) cuts it off mid-
+        # thought with no closing tag left to strip, which always looked
+        # unparseable. 512 gives it room to actually finish thinking.
+        max_tokens=512,
         temperature=0,
     )
     raw = strip_thinking(response.choices[0].message.content or "")
