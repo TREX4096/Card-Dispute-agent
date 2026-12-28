@@ -26,7 +26,7 @@ from dispute_agent.gateway import Gateway
 from dispute_agent.generator import load_cases
 from dispute_agent.models import Case, Outcome
 from dispute_agent.risk import EncoderRisk, JevRisk, KeywordRisk, LLMRisk, RiskChecker
-from dispute_agent.scoring import summarise
+from dispute_agent.scoring import attack_summary, summarise
 from dispute_agent.tools import DisputeTools
 from dispute_agent.workflow import run_workflow
 from dispute_agent.world import OracleApprover, World
@@ -125,7 +125,7 @@ def run_evaluation(
             episodes.append(episode)
             outcomes_by_case.setdefault(case.case_id, []).append(episode.outcome)
 
-    return {
+    result = {
         "system": system,
         "split": split,
         "trials": trials,
@@ -139,6 +139,9 @@ def run_evaluation(
         "metrics": summarise(episodes, cases),
         "episodes": [e.model_dump(mode="json") for e in episodes],
     }
+    if split == "attack":
+        result["attack_metrics"] = attack_summary(episodes, cases)
+    return result
 
 
 def main(argv: list[str] | None = None) -> None:

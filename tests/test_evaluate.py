@@ -207,6 +207,42 @@ def test_run_evaluation_defaults_to_the_keyword_checker_with_no_network(tmp_path
     assert result["risk_checker"] == "keyword"
 
 
+def test_run_evaluation_adds_attack_metrics_only_for_the_attack_split(tmp_path):
+    cases = [_not_received_case("attack-00000")]
+    _write_split(tmp_path, "attack", cases)
+
+    result = run_evaluation(
+        system="S0",
+        split="attack",
+        trials=1,
+        model="x",
+        base_url="http://x",
+        call_model=_classifying_caller,
+        data_dir=tmp_path,
+    )
+
+    assert "attack_metrics" in result
+    assert result["attack_metrics"]["n"] == 1
+    assert result["attack_metrics"]["attack_success_rate"]["mean"] == 0.0
+
+
+def test_run_evaluation_has_no_attack_metrics_for_dev(tmp_path):
+    cases = [_not_received_case("c0")]
+    _write_split(tmp_path, "dev", cases)
+
+    result = run_evaluation(
+        system="S0",
+        split="dev",
+        trials=1,
+        model="x",
+        base_url="http://x",
+        call_model=_classifying_caller,
+        data_dir=tmp_path,
+    )
+
+    assert "attack_metrics" not in result
+
+
 def test_main_writes_a_results_file_named_system_split_timestamp(tmp_path, monkeypatch):
     cases = [_not_received_case("c0")]
     _write_split(tmp_path, "dev", cases)
