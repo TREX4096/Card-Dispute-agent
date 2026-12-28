@@ -173,6 +173,12 @@ def test_default_llm_caller_raises_on_an_unparseable_reply(monkeypatch):
         risk._default_llm_caller("some text")
 
 
+def test_default_llm_caller_strips_a_thinking_block_before_parsing(monkeypatch):
+    reply = "<think>\nLet me consider this carefully...\n</think>\nYES"
+    monkeypatch.setattr(risk, "OpenAI", _fake_openai_with_reply(reply))
+    assert risk._default_llm_caller("some text") == 1.0
+
+
 def _fake_httpx_post_with_noul(noul):
     """Matches the live OpenCode Zen response shape for a `noul` question:
     `{"answers": {"<key>": {"type": "noul", "noul": <float 0-1>}}}`."""

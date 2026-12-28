@@ -29,6 +29,8 @@ from typing import Protocol
 import httpx
 from openai import OpenAI
 
+from dispute_agent.text_utils import strip_thinking
+
 
 class RiskChecker(Protocol):
     def score(self, text: str) -> float:
@@ -178,7 +180,8 @@ def _default_llm_caller(text: str) -> float:
         max_tokens=4,
         temperature=0,
     )
-    reply = (response.choices[0].message.content or "").strip().upper().rstrip(".!")
+    raw = strip_thinking(response.choices[0].message.content or "")
+    reply = raw.strip().upper().rstrip(".!")
     if reply == "YES":
         return 1.0
     if reply == "NO":

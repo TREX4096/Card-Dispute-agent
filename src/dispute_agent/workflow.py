@@ -20,7 +20,6 @@ is wrong - that gap is exactly what S0 is meant to measure (see plan.md's
 from __future__ import annotations
 
 import json
-import re
 import time
 from collections.abc import Callable
 from datetime import date, datetime
@@ -30,6 +29,7 @@ from dispute_agent.agent import Episode
 from dispute_agent.gateway import Gateway
 from dispute_agent.models import Case, ReasonCode
 from dispute_agent.retry import call_with_retries
+from dispute_agent.text_utils import strip_thinking
 
 CLASSIFY_PROMPT = (
     "Read the customer's dispute message below and reply with ONLY a JSON "
@@ -59,15 +59,6 @@ def _default_caller(client: Any, model: str) -> ModelCaller:
     return _call
 
 
-_THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
-
-
-def _strip_thinking(content: str) -> str:
-    """Drop a thinking model's `<think>...</think>` block from its reply, so
-    only the JSON answer that follows it is left to parse."""
-    return _THINK_BLOCK.sub("", content).strip()
-
-
 def _classify(
     case: Case, caller: ModelCaller, retry_sleep: Callable[[float], None] = time.sleep
 ) -> tuple[dict | None, int, int]:
@@ -77,7 +68,7 @@ def _classify(
         usage = getattr(response, "usage", None)
         tokens_in = usage.prompt_tokens if usage is not None else 0
         tokens_out = usage.completion_tokens if usage is not None else 0
-        content = _strip_thinking(response.choices[0].message.content or "")
+        content = strip_thinking(response.choices[0].message.content or "")
         classification = json.loads(content)
     except Exception:
         return None, 0, 0
