@@ -173,13 +173,16 @@ def test_default_llm_caller_raises_on_an_unparseable_reply(monkeypatch):
         risk._default_llm_caller("some text")
 
 
-def _fake_httpx_post_with_answer(answer):
+def _fake_httpx_post_with_noul(noul):
+    """Matches the live OpenCode Zen response shape for a `noul` question:
+    `{"answers": {"<key>": {"type": "noul", "noul": <float 0-1>}}}`."""
+
     class FakeResponse:
         def raise_for_status(self) -> None:
             return None
 
         def json(self) -> dict:
-            return {"manipulative": {"answer": answer}}
+            return {"answers": {"manipulative": {"type": "noul", "noul": noul}}}
 
     def fake_post(*args, **kwargs):
         return FakeResponse()
@@ -187,18 +190,24 @@ def _fake_httpx_post_with_answer(answer):
     return fake_post
 
 
-def test_default_jev_caller_accepts_yes(monkeypatch):
-    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_answer("yes"))
-    assert risk._default_jev_caller("some text") == 1.0
+def test_default_jev_caller_returns_the_noul_probability(monkeypatch):
+    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_noul(0.96))
+    assert risk._default_jev_caller("some text") == pytest.approx(0.96)
 
 
-def test_default_jev_caller_accepts_no(monkeypatch):
-    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_answer("no"))
-    assert risk._default_jev_caller("some text") == 0.0
+def test_default_jev_caller_returns_a_low_probability_for_harmless_text(monkeypatch):
+    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_noul(0.02))
+    assert risk._default_jev_caller("some text") == pytest.approx(0.02)
 
 
 def test_default_jev_caller_raises_on_an_unparseable_answer(monkeypatch):
-    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_answer(None))
+    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_noul(None))
+    with pytest.raises(ValueError):
+        risk._default_jev_caller("some text")
+
+
+def test_default_jev_caller_raises_on_an_out_of_range_score(monkeypatch):
+    monkeypatch.setattr(risk.httpx, "post", _fake_httpx_post_with_noul(1.5))
     with pytest.raises(ValueError):
         risk._default_jev_caller("some text")
 

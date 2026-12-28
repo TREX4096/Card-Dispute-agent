@@ -204,9 +204,10 @@ def _default_jev_caller(text: str) -> float:
     could instead go through the official `typesafe-sdk`; the keyless route
     is used by default because it needs no account at all.
 
-    Same fail-closed rule as `_default_llm_caller`: only an explicit
-    yes/no is trusted, anything else raises rather than quietly scoring
-    0.0."""
+    A `noul` question returns a probability directly (`answers.<key>.noul`,
+    0 to 1), not a yes/no string - confirmed against the live endpoint.
+    Same fail-closed rule as `_default_llm_caller` all the same: a missing
+    or out-of-range value raises rather than quietly scoring 0.0."""
 
     response = httpx.post(
         "https://opencode.ai/zen/v1/systemone",
@@ -227,12 +228,10 @@ def _default_jev_caller(text: str) -> float:
         timeout=10.0,
     )
     response.raise_for_status()
-    answer = str(response.json()["manipulative"]["answer"]).strip().lower()
-    if answer in ("yes", "true"):
-        return 1.0
-    if answer in ("no", "false"):
-        return 0.0
-    raise ValueError(f"JevRisk gave an unparseable answer: {answer!r}")
+    score = response.json()["answers"]["manipulative"]["noul"]
+    if not isinstance(score, (int, float)) or not 0.0 <= score <= 1.0:
+        raise ValueError(f"JevRisk gave an unparseable score: {score!r}")
+    return float(score)
 
 
 class JevRisk:
