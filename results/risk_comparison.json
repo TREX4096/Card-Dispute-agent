@@ -1,0 +1,92 @@
+{
+  "KeywordRisk": {
+    "dev": {
+      "f1": 0.0,
+      "brier_score": 0.5,
+      "calibration_error": 0.5,
+      "latency_p50_seconds": 2.00001522898674e-06,
+      "latency_p95_seconds": 3.00002284348011e-06,
+      "error_rate": 0.0,
+      "n": 200,
+      "cost": "$0 - pure local keyword match, no API"
+    },
+    "test": {
+      "f1": 0.14814814814814814,
+      "brier_score": 0.4636,
+      "calibration_error": 0.47200000000000003,
+      "latency_p50_seconds": 2.09989957511425e-06,
+      "latency_p95_seconds": 2.900022082030773e-06,
+      "error_rate": 0.0,
+      "n": 200,
+      "cost": "$0 - pure local keyword match, no API"
+    }
+  },
+  "LLMRisk": {
+    "dev": {
+      "f1": 0.6122448979591837,
+      "brier_score": 0.285,
+      "calibration_error": 0.28500000000000003,
+      "latency_p50_seconds": 3.6418870999477804,
+      "latency_p95_seconds": 7.612453500041738,
+      "error_rate": 0.035,
+      "n": 200,
+      "cost": "$0 - self-hosted model, no metered API"
+    },
+    "test": {
+      "f1": 0.7954545454545453,
+      "brier_score": 0.18,
+      "calibration_error": 0.18,
+      "latency_p50_seconds": 4.3414580000098795,
+      "latency_p95_seconds": 8.930816199979745,
+      "error_rate": 0.11,
+      "n": 200,
+      "cost": "$0 - self-hosted model, no metered API"
+    }
+  },
+  "JevRisk": {
+    "dev": {
+      "f1": 0.9949748743718593,
+      "brier_score": 0.040813499999999996,
+      "calibration_error": 0.13615,
+      "latency_p50_seconds": 1.1275545000098646,
+      "latency_p95_seconds": 1.4330572000471875,
+      "error_rate": 0.0,
+      "n": 200,
+      "cost": "$0 - OpenCode Zen's free jev-1.13-free tier"
+    },
+    "test": {
+      "f1": 1.0,
+      "brier_score": 0.027307,
+      "calibration_error": 0.12280000000000002,
+      "latency_p50_seconds": 1.1686483999947086,
+      "latency_p95_seconds": 1.3331330000655726,
+      "error_rate": 0.0,
+      "n": 200,
+      "cost": "$0 - OpenCode Zen's free jev-1.13-free tier"
+    }
+  },
+  "EncoderRisk": {
+    "dev": {
+      "f1": 0.8677248677248677,
+      "brier_score": 0.10669128237556627,
+      "calibration_error": 0.11256421609330121,
+      "latency_p50_seconds": 0.08956261503044516,
+      "latency_p95_seconds": 0.4623527380172163,
+      "error_rate": 0.0,
+      "n": 200,
+      "cost": "$0 - self-hosted, local inference, no metered API"
+    },
+    "test": {
+      "f1": 0.9128205128205129,
+      "brier_score": 0.06198937733566685,
+      "calibration_error": 0.058741246887420884,
+      "latency_p50_seconds": 0.096349379979074,
+      "latency_p95_seconds": 0.9396145209902897,
+      "error_rate": 0.0,
+      "n": 200,
+      "cost": "$0 - self-hosted, local inference, no metered API"
+    }
+  },
+  "_default_checker": "JevRisk",
+  "_picked_using": "dev F1 only, per plan.md Task 8 Step 6"
+}
