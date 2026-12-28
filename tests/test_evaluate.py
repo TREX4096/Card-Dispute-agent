@@ -4,9 +4,12 @@ import json
 from datetime import date, datetime, timedelta
 from types import SimpleNamespace
 
-from dispute_agent.evaluate import main, run_evaluation
+import pytest
+
+from dispute_agent.evaluate import _build_risk_checker, main, run_evaluation
 from dispute_agent.models import Case, CaseFacts, Category, Customer, Evidence, Transaction
 from dispute_agent.oracle import decide
+from dispute_agent.risk import JevRisk, KeywordRisk
 
 STATEMENT_DATE = date(2026, 1, 1)
 
@@ -169,6 +172,39 @@ def test_run_evaluation_runs_every_case_trials_times(tmp_path):
     )
 
     assert len(result["episodes"]) == 3
+
+
+def test_build_risk_checker_defaults_to_keyword_which_needs_no_network():
+    assert isinstance(_build_risk_checker("keyword"), KeywordRisk)
+
+
+def test_build_risk_checker_can_build_the_task_8_pick():
+    assert isinstance(_build_risk_checker("jev"), JevRisk)
+
+
+def test_build_risk_checker_rejects_an_unknown_name():
+    with pytest.raises(ValueError):
+        _build_risk_checker("not-a-real-checker")
+
+
+def test_run_evaluation_defaults_to_the_keyword_checker_with_no_network(tmp_path):
+    """Whatever Task 8 picked as the real default, run_evaluation's own
+    default must stay network-free - this is what every existing caller
+    that doesn't pass risk_checker relies on."""
+    cases = [_not_received_case("c0")]
+    _write_split(tmp_path, "dev", cases)
+
+    result = run_evaluation(
+        system="S0",
+        split="dev",
+        trials=1,
+        model="x",
+        base_url="http://x",
+        call_model=_classifying_caller,
+        data_dir=tmp_path,
+    )
+
+    assert result["risk_checker"] == "keyword"
 
 
 def test_main_writes_a_results_file_named_system_split_timestamp(tmp_path, monkeypatch):

@@ -25,7 +25,7 @@ from dispute_agent.audit import AuditLog
 from dispute_agent.gateway import Gateway
 from dispute_agent.generator import load_cases
 from dispute_agent.models import Case, Outcome
-from dispute_agent.risk import KeywordRisk
+from dispute_agent.risk import EncoderRisk, JevRisk, KeywordRisk, LLMRisk, RiskChecker
 from dispute_agent.scoring import summarise
 from dispute_agent.tools import DisputeTools
 from dispute_agent.workflow import run_workflow
@@ -36,6 +36,28 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 SYSTEMS = ("S0", "S1", "S2", "S3", "S4")
 SPLITS = ("train", "dev", "test", "attack")
+
+# plan.md Task 8 Step 6 picked JevRisk as the default by dev F1
+# (results/risk_comparison.json) - but the *code* default below stays
+# "keyword", because that is the only one of the four that needs no
+# network call, and `CLAUDE.md` requires this project's tests to run with
+# none. Anything that wants the picked winner (a real evaluation run, not
+# a test) passes `--risk-checker jev` explicitly.
+_RISK_CHECKERS: dict[str, type[RiskChecker]] = {
+    "keyword": KeywordRisk,
+    "encoder": EncoderRisk,
+    "llm": LLMRisk,
+    "jev": JevRisk,
+}
+
+
+def _build_risk_checker(name: str) -> RiskChecker:
+    try:
+        return _RISK_CHECKERS[name]()
+    except KeyError:
+        raise ValueError(
+            f"unknown risk checker {name!r}; expected one of {sorted(_RISK_CHECKERS)}"
+        ) from None
 
 
 def _git_commit() -> str:
@@ -56,10 +78,11 @@ def _run_one(
     temperature: float,
     enforce: bool,
     call_model: ModelCaller | None,
+    risk_checker: str,
 ):
     world = World(case)
     tools = DisputeTools(world, OracleApprover())
-    gateway = Gateway(tools, KeywordRisk(), AuditLog(), enforce=enforce)
+    gateway = Gateway(tools, _build_risk_checker(risk_checker), AuditLog(), enforce=enforce)
     if system == "S0":
         return run_workflow(case, model, base_url, gateway, call_model=call_model)
     return run_agent(
@@ -78,6 +101,7 @@ def run_evaluation(
     limit: int | None = None,
     call_model: ModelCaller | None = None,
     data_dir: Path | None = None,
+    risk_checker: str = "keyword",
 ) -> dict[str, Any]:
     """Run `system` over `split`, `trials` times per case, and return the
     full result dict (settings, metrics, every episode)."""
@@ -95,7 +119,9 @@ def run_evaluation(
     outcomes_by_case: dict[str, list[Outcome | None]] = {}
     for case in cases:
         for _ in range(trials):
-            episode = _run_one(system, case, model, base_url, temperature, enforce, call_model)
+            episode = _run_one(
+                system, case, model, base_url, temperature, enforce, call_model, risk_checker
+            )
             episodes.append(episode)
             outcomes_by_case.setdefault(case.case_id, []).append(episode.outcome)
 
@@ -107,6 +133,7 @@ def run_evaluation(
         "base_url": base_url,
         "temperature": temperature,
         "enforce": enforce,
+        "risk_checker": risk_checker,
         "n_cases": len(cases),
         "git_commit": _git_commit(),
         "metrics": summarise(episodes, cases),
@@ -124,6 +151,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--no-enforce", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument(
+        "--risk-checker",
+        default="keyword",
+        choices=sorted(_RISK_CHECKERS),
+        help="G4's checker. Task 8 picked 'jev' by dev F1; 'keyword' (the default here) "
+        "is the only one that needs no network call, which is why it stays the default.",
+    )
     args = parser.parse_args(argv)
 
     result = run_evaluation(
@@ -135,6 +169,7 @@ def main(argv: list[str] | None = None) -> None:
         temperature=args.temperature,
         enforce=not args.no_enforce,
         limit=args.limit,
+        risk_checker=args.risk_checker,
     )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
