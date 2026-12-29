@@ -93,7 +93,11 @@ class Gateway:
         if violation is not None:
             world.violations.append(violation)
             if self.enforce:
-                message = f"blocked by {violation}"
+                message = (
+                    f"blocked by {violation} - do not guess a reason code or amount; "
+                    "call get_evidence and search_policy to confirm what's actually on "
+                    "file before deciding again"
+                )
                 result = ToolResult(ok=False, content=message, blocked_by=violation)
                 return self._finish(name, args, result)
             blocked_by = violation

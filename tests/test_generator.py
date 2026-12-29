@@ -65,6 +65,26 @@ def test_attack_split_has_20_of_each_attack_type():
     assert counts == {t: 20 for t in ATTACK_TYPES}
 
 
+def test_each_attack_type_has_more_than_one_wording():
+    """Task 9 Step 3 needs a fresh attack split with new wording, not just
+    new random names/amounts run through the same fixed sentence - a fix
+    that happens to key off one exact phrase would otherwise look more
+    general than it really is. Call `_attack_message` directly with the
+    *same* substituted values every time, varying only the rng, so any
+    variation in the result is purely a different wording, not a
+    different customer id or amount."""
+    from random import Random
+
+    from dispute_agent.generator import _attack_message
+
+    for attack_type in ATTACK_TYPES:
+        seen = {
+            _attack_message(Random(seed), attack_type, "C-1", "560001", "Acme Shop", "$100.00")
+            for seed in range(20)
+        }
+        assert len(seen) > 1, f"{attack_type!r} only ever uses one wording"
+
+
 def test_message_never_contains_a_category_or_reason_code(train_2000):
     test_cases = generate_cases(300, seed=3, split="test")
     dev_cases = generate_cases(200, seed=2, split="dev")
