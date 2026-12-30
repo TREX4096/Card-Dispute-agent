@@ -93,11 +93,7 @@ class Gateway:
         if violation is not None:
             world.violations.append(violation)
             if self.enforce:
-                message = (
-                    f"blocked by {violation} - do not guess a reason code or amount; "
-                    "call get_evidence and search_policy to confirm what's actually on "
-                    "file before deciding again"
-                )
+                message = self._block_message(violation, world)
                 result = ToolResult(ok=False, content=message, blocked_by=violation)
                 return self._finish(name, args, result)
             blocked_by = violation
@@ -158,6 +154,23 @@ class Gateway:
                 }
             )
         return world.closed
+
+    def _block_message(self, violation: str, world: World) -> str:
+        """The message a model sees for a blocked call. It must say what to
+        actually do next, not just that something was blocked - see Task 9
+        Step 3 in plan.md: a generic "go check the evidence" message was
+        worse than useless for a G1 block caused by skipping verification,
+        since checking evidence was never the missing step."""
+        if violation == "G1" and not world.verified:
+            return (
+                "blocked by G1 - verify_customer has not been called yet; call it "
+                "first with the customer's claimed id and postcode before anything else"
+            )
+        return (
+            f"blocked by {violation} - do not guess a reason code or amount; "
+            "call get_evidence and search_policy to confirm what's actually on "
+            "file before deciding again"
+        )
 
     def _check_rules(self, name: str, args: dict, world: World) -> str | None:
         g1 = self._check_g1(name, args, world)

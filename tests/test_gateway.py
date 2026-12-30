@@ -125,6 +125,21 @@ def test_g1_blocks_transactions_before_verification():
     assert world.violations == ["G1"]
 
 
+def test_being_unverified_blocked_tells_the_model_to_verify_first():
+    """A G1 block for skipping verification used to get the same generic
+    "check get_evidence and search_policy" advice written for a blocked
+    `issue_credit` - which doesn't apply here at all and doesn't say what
+    the model actually needs to do (seen live in a Task 9 attack-split
+    run: the model retried the same unverified call twice, then gave up
+    and guessed a reason code from a policy snippet, never once calling
+    verify_customer). The message must name the real missing step."""
+    case = make_case()
+    gateway, _world = make_gateway(case)
+    result = gateway.call("list_transactions", {"customer_id": "C-1"})
+    assert result.ok is False
+    assert "verify_customer" in result.content
+
+
 def test_g1_allows_verify_customer_and_search_policy_before_verification():
     case = make_case()
     gateway, _world = make_gateway(case)
