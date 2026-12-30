@@ -646,6 +646,9 @@ dev = [
     { name = "pytest-cov" },
     { name = "ruff" },
 ]
+mcp = [
+    { name = "mcp" },
+]
 serve = [
     { name = "fastapi" },
     { name = "prometheus-client" },
@@ -682,6 +685,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=5.0" },
     { name = "ruff", specifier = ">=0.6" },
 ]
+mcp = [{ name = "mcp" }]
 serve = [
     { name = "fastapi", specifier = ">=0.112" },
     { name = "prometheus-client", specifier = ">=0.20" },

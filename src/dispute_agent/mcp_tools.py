@@ -148,7 +148,11 @@ def request_approval(transaction_id: str, amount_cents: int, reason: str) -> str
 def issue_credit(transaction_id: str, amount_cents: int, reason_code: str) -> str:
     return _call(
         "issue_credit",
-        {"transaction_id": transaction_id, "amount_cents": amount_cents, "reason_code": reason_code},
+        {
+            "transaction_id": transaction_id,
+            "amount_cents": amount_cents,
+            "reason_code": reason_code,
+        },
     )
 
 
